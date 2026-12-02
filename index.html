@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHƯƠNG V – BÀI 12 &amp; 13 | SỐ GẦN ĐÚNG &amp; XU THẾ TRUNG TÂM (SONG NGỮ)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .navy-header {
+      background: linear-gradient(90deg, #0b1c48 0%, #152c6b 60%, #1e3a8a 100%);
+    }
+    .tab-active {
+      color: #1e3a8a;
+      border-bottom: 3px solid #f59e0b;
+      font-weight: 700;
+    }
+    .pill-active {
+      background-color: #0b1c48;
+      color: #ffffff;
+    }
+    .pill-inactive {
+      background-color: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .pill-inactive:hover {
+      background-color: #f8fafc;
+    }
+    .comp-pill-selected {
+      background-color: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+      font-weight: 600;
+    }
+    .comp-pill {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+    }
+    .lesson-item-active {
+      background-color: #eff6ff;
+      border-left: 4px solid #2563eb;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    .chalkboard {
+      background: radial-gradient(circle at center, #1e4620 0%, #133115 100%);
+      border: 10px solid #78350f;
+      box-shadow: inset 0 0 25px rgba(0,0,0,0.6), 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .editable-active [contenteditable="true"] {
+      outline: 1.5px dashed #3b82f6;
+      background-color: #eff6ff;
+      border-radius: 6px;
+      padding: 4px 6px;
+      cursor: text;
+      transition: all 0.15s;
+    }
+    .editable-active [contenteditable="true"]:focus {
+      outline: 2px solid #2563eb;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+    .katex { font-size: 1.1em !important; }
+    .slide-stage-surface {
+      background:
+        radial-gradient(circle at 8% 12%, rgba(251, 191, 36, 0.28), transparent 38%),
+        radial-gradient(circle at 92% 18%, rgba(56, 189, 248, 0.24), transparent 42%),
+        radial-gradient(circle at 80% 90%, rgba(52, 211, 153, 0.22), transparent 40%),
+        linear-gradient(135deg, #f0f9ff 0%, #eff6ff 48%, #fefce8 100%);
+      border: 2px solid #bae6fd;
+      box-shadow: 0 18px 40px -14px rgba(30, 58, 138, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-anim-enter {
+      animation: slideFadeIn 0.25s ease both;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+      .print-full { width: 100% !important; max-width: 100% !important; box-shadow: none !important; border: none !important; }
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER BAR -->
+  <header class="navy-header text-white px-4 py-3 shadow-md no-print">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-xl flex items-center justify-center shadow">
+          &Sigma;
+        </div>
+        <div>
+          <h1 id="app-main-title" class="text-lg md:text-xl font-extrabold tracking-wide text-amber-400 leading-tight">
+            HỌC LIỆU TƯƠNG TÁC TOÁN 10 – CHƯƠNG V (BÀI 12 &amp; 13)
+          </h1>
+          <p id="app-sub-title" class="text-xs text-slate-200">
+            2026–2027 &middot; Số gần đúng &amp; Sai số · Xu thế trung tâm &middot; Song ngữ Việt – Anh (Bilingual)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <span class="hidden sm:inline-flex items-center gap-1.5 bg-blue-900/70 border border-blue-400/30 text-emerald-300 text-xs font-semibold px-3 py-1.5 rounded-full">
+          <span>&#10003;</span> <span id="badge-interactive">Học liệu tương tác số</span>
+        </span>
+        <div class="bg-blue-950/80 p-1 rounded-full border border-blue-400/30 flex items-center text-xs font-bold" title="Chuyển đổi giao diện Tiếng Việt / English">
+          <button id="btn-lang-vi" onclick="setUILang('vi')" class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 transition">
+            Tiếng Việt
+          </button>
+          <button id="btn-lang-en" onclick="setUILang('en')" class="px-3 py-1 rounded-full text-slate-200 hover:text-white transition">
+            English
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="max-w-[1440px] w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-3 md:p-4">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="lg:col-span-3 bg-white rounded-xl shadow-sm border border-slate-200 p-3 flex flex-col gap-3 no-print h-fit lg:sticky lg:top-3">
+      <div class="relative">
+        <input id="search-lesson" type="text" oninput="renderSidebar()" placeholder="Tìm bài học / Search lesson..."
+          class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+
+      <div class="bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-xs font-extrabold text-blue-950 flex items-center justify-between">
+        <span>Lớp 10 &middot; Chương V (Thống kê)</span>
+        <span class="bg-blue-900 text-white px-2 py-0.5 rounded text-[11px]">2 Bài</span>
+      </div>
+
+      <div id="sidebar-tree" class="space-y-3 max-h-[68vh] overflow-y-auto custom-scroll pr-1"></div>
+
+      <button onclick="resetDefaultData()" class="w-full py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-lg transition">
+        &#8635; Khôi phục dữ liệu gốc Bài 12 &amp; 13
+      </button>
+    </aside>
+
+    <!-- RIGHT CONTENT AREA -->
+    <main class="lg:col-span-9 flex flex-col gap-3 print-full">
+
+      <!-- Top Utility Bar & 6 Main Tabs -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 px-4 pt-2.5 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 text-xs text-slate-600">
+          <div class="flex items-center gap-2">
+            <span>&#127911;</span>
+            <span id="voice-status-label">Giọng đọc chuẩn đang dùng:</span>
+            <strong id="active-voice-name" class="text-blue-900">English Native TTS (Web Speech)</strong>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-toggle-edit" onclick="toggleEditMode()" class="inline-flex items-center gap-1.5 cursor-pointer bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-950 px-3 py-1.5 rounded-lg font-bold transition">
+              <span>&#9998;</span> <span id="lbl-edit-mode">Chỉnh sửa trực tiếp</span>
+            </button>
+            <button onclick="saveAllChanges()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-bold transition">
+              &#128190; Lưu thay đổi
+            </button>
+          </div>
+        </div>
+
+        <div id="edit-mode-banner" class="hidden bg-blue-600 text-white text-xs px-3 py-2 rounded-lg mt-2 flex items-center justify-between">
+          <span>&#9998; <strong>CHẾ ĐỘ CHỈNH SỬA:</strong> Nhấp vào nội dung để sửa trực tiếp, sau đó bấm <strong>"Lưu thay đổi"</strong>.</span>
+          <button onclick="toggleEditMode()" class="bg-white text-blue-900 font-bold px-2.5 py-0.5 rounded ml-2 shrink-0">Hoàn tất</button>
+        </div>
+
+        <nav class="flex items-center gap-1 md:gap-3 overflow-x-auto pt-1 text-sm font-medium text-slate-600">
+          <button onclick="switchMainTab('lesson')" id="tab-lesson" class="tab-active py-2.5 px-2 whitespace-nowrap flex items-center gap-1.5">
+            <span>&#128214;</span> <span data-i18n="tab_lesson">Giáo án &amp; Lý thuyết</span>
+          </button>
+          <button onclick="switchMainTab('worksheet')" id="tab-worksheet" class="py-2.5 px-2 whitespace-nowrap hover:text-blue-900 flex items-center gap-1.5">
+            <span>&#128221;</span> <span data-i18n="tab_worksheet">Phiếu bài tập</span>
+          </button>
+          <button onclick="switchMainTab('slides')" id="tab-slides" class="py-2.5 px-2 whitespace-nowrap hover:text-blue-900 flex items-center gap-1.5">
+            <span>&#128253;</span> <span data-i18n="tab_slides">Trình chiếu &amp; Trò chơi</span>
+          </button>
+          <button onclick="switchMainTab('video')" id="tab-video" class="py-2.5 px-2 whitespace-nowrap hover:text-blue-900 flex items-center gap-1.5">
+            <span>&#127916;</span> <span data-i18n="tab_video">Video tình huống</span>
+          </button>
+          <button onclick="switchMainTab('english')" id="tab-english" class="py-2.5 px-2 whitespace-nowrap hover:text-blue-900 flex items-center gap-1.5">
+            <span class="text-xs font-extrabold text-blue-800">GB</span> <span data-i18n="tab_english">Tiếng Anh Toán</span>
+          </button>
+          <button onclick="switchMainTab('figures')" id="tab-figures" class="py-2.5 px-2 whitespace-nowrap hover:text-blue-900 flex items-center gap-1.5">
+            <span>&#128208;</span> <span data-i18n="tab_figures">Thư viện &amp; Lab tương tác</span>
+          </button>
+          <button onclick="switchMainTab('assignment')" id="tab-assignment" class="py-2.5 px-2 whitespace-nowrap hover:text-blue-900 flex items-center gap-1.5">
+            <span>&#128228;</span> <span data-i18n="tab_assignment">Giao bài tập</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- TAB 1: GIÁO ÁN & LÝ THUYẾT SONG NGỮ -->
+      <section id="panel-lesson" class="space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 md:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="lesson-breadcrumb" class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-md">
+                Lớp 10 &middot; Chương V
+              </span>
+              <h2 id="lesson-heading" class="text-lg md:text-xl font-extrabold text-slate-900">
+                BÀI 12: SỐ GẦN ĐÚNG VÀ SAI SỐ
+              </h2>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-100 px-3 py-1 rounded-lg">
+              <span class="text-xs font-bold text-slate-600" data-i18n="periods_lbl">Số tiết</span>
+              <span id="lesson-periods" class="bg-blue-900 text-white text-xs font-extrabold px-2.5 py-0.5 rounded">2</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2 border-t border-slate-100 no-print">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="chk-digital-comp" checked onchange="toggleDigitalCompBox(this.checked)" class="w-4 h-4 accent-amber-500" />
+              <span class="text-sm font-bold text-slate-800" data-i18n="dig_comp_lbl">Tích hợp năng lực số</span>
+            </label>
+
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold text-blue-800">GB</span>
+              <span class="text-sm font-bold text-slate-700">Chế độ hiển thị:</span>
+              <select id="lesson-plan-lang-mode" onchange="setPlanDisplayMode(this.value)" class="text-sm font-bold border border-blue-300 bg-blue-50 text-blue-950 rounded-lg px-2.5 py-1">
+                <option value="bilingual" selected>Song ngữ Việt – Anh (Bilingual)</option>
+                <option value="vi">Tiếng Việt (100% Vietnamese)</option>
+                <option value="en">English (100% English)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="digital-comp-box" class="bg-amber-50/60 border border-amber-200 rounded-xl p-3.5 space-y-2.5 no-print">
+            <p class="text-xs font-bold text-amber-900">Chỉ báo năng lực số tích hợp (TT 02/2025/TT-BGDĐT):</p>
+            <div id="competency-pills" class="flex flex-wrap gap-1.5 text-xs"></div>
+            <textarea id="digital-comp-text" rows="2" onchange="updateLessonField('digitalIntegration', this.value)"
+              class="w-full text-xs md:text-sm p-2.5 rounded-lg border border-amber-300 bg-white focus:outline-none focus:border-blue-600"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+            <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs md:text-sm font-bold px-3.5 py-2 rounded-lg shadow-sm flex items-center gap-1.5 transition">
+              <span>&#128424;</span> <span data-i18n="print_pdf">In / Lưu PDF</span>
+            </button>
+            <button onclick="switchMainTab('slides')" class="bg-purple-600 hover:bg-purple-700 text-white text-xs md:text-sm font-bold px-3.5 py-2 rounded-lg shadow-sm flex items-center gap-1.5 transition">
+              <span>&#9654;</span> <span data-i18n="present_now">Trình chiếu ngay</span>
+            </button>
+            <button onclick="switchMainTab('figures')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs md:text-sm font-bold px-3.5 py-2 rounded-lg shadow-sm flex items-center gap-1.5 transition">
+              <span>&#128208;</span> <span>Mở Lab tương tác</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="lesson-plan-body" class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 md:p-6 space-y-6 print-full"></div>
+      </section>
+
+      <!-- TAB 2: PHIẾU BÀI TẬP TƯƠNG TÁC SONG NGỮ -->
+      <section id="panel-worksheet" class="hidden space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-blue-950">Phiếu Học Tập &amp; Luyện Tập Tương Tác (Song ngữ Việt – Anh)</h3>
+              <p class="text-xs text-slate-500">Học sinh chọn đáp án song ngữ và bấm "Nộp bài &amp; Chấm điểm ngay" để xem giải thích chi tiết.</p>
+            </div>
+            <button onclick="openAddQuestionModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg no-print">
+              + Thêm câu hỏi
+            </button>
+          </div>
+
+          <div id="quiz-container" class="space-y-4"></div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-slate-200 no-print">
+            <button onclick="gradeQuiz()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm px-5 py-2.5 rounded-lg shadow">
+              &#10004; Nộp bài &amp; Chấm điểm ngay
+            </button>
+            <div id="quiz-score-banner" class="text-sm font-extrabold text-blue-900"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TRÌNH CHIẾU & TRÒ CHƠI -->
+      <section id="panel-slides" class="hidden space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2 no-print">
+          <div class="flex items-center gap-2">
+            <button onclick="setSlideSubMode('deck')" id="btn-sub-deck" class="px-3.5 py-1.5 rounded-lg text-xs font-bold pill-active">
+              &#128253; Bài giảng trình chiếu
+            </button>
+            <button onclick="setSlideSubMode('game')" id="btn-sub-game" class="px-3.5 py-1.5 rounded-lg text-xs font-bold pill-inactive">
+              &#127918; Trò chơi tương tác (Bilingual Game)
+            </button>
+          </div>
+          <span id="slide-lesson-pill" class="text-xs font-extrabold bg-amber-100 text-amber-950 px-3 py-1 rounded-full"></span>
+        </div>
+
+        <div id="slide-deck-view" class="slide-stage-surface text-slate-900 rounded-2xl p-6 md:p-9 min-h-[540px] flex flex-col justify-between relative overflow-hidden">
+          <div class="w-full h-2 bg-sky-100 rounded-full overflow-hidden mb-4 border border-sky-200">
+            <div id="slide-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-pink-400 to-sky-500 transition-all duration-300" style="width: 14%;"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700">
+            <div class="flex items-center gap-2">
+              <span id="slide-counter" class="bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full font-extrabold">Slide 1 / 7</span>
+              <span class="bg-white/90 border border-sky-300 text-blue-900 px-3 py-0.5 rounded-full font-bold">Kết Nối Tri Thức · Song ngữ</span>
+            </div>
+            <button onclick="toggleSlideFullscreen()" class="bg-white hover:bg-amber-50 text-blue-950 border border-amber-400 px-2.5 py-1 rounded-lg font-bold no-print">
+              &#9974; Fullscreen
+            </button>
+          </div>
+
+          <div id="slide-stage" class="my-4 space-y-3 overflow-y-auto max-h-[62vh] pr-1 slide-anim-enter"></div>
+
+          <div class="space-y-2 pt-3 border-t border-sky-200">
+            <div id="slide-jump-pills" class="flex flex-wrap items-center justify-center gap-1"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button onclick="prevSlide()" class="bg-white hover:bg-sky-50 text-slate-800 border border-slate-300 px-3 py-1.5 rounded-lg text-xs font-bold">&larr; Trước / Prev</button>
+              <div class="flex items-center gap-2">
+                <button id="btn-toggle-slide-sol" onclick="toggleSlideSolution()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+                  &#128161; Lời giải / Answer
+                </button>
+                <button onclick="speakCurrentSlide()" class="bg-sky-600 hover:bg-sky-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1">
+                  <span>&#128266;</span> Đọc EN
+                </button>
+              </div>
+              <button onclick="nextSlide()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 px-3 py-1.5 rounded-lg text-xs font-bold">Tiếp / Next &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="classroom-game-view" class="hidden space-y-4">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 md:p-6 min-h-[380px]" id="game-arena"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: VIDEO TÌNH HUỐNG -->
+      <section id="panel-video" class="hidden space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 md:p-5 space-y-4">
+          <div class="chalkboard rounded-2xl p-5 md:p-8 text-white relative overflow-hidden min-h-[340px] flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                SITUATION VIDEO &middot; WARM-UP
+              </span>
+              <span class="text-xs bg-white/15 px-3 py-1 rounded-full">Grade 10 &middot; Statistics</span>
+            </div>
+
+            <div class="text-center my-3 space-y-1.5">
+              <h3 id="video-board-title" class="text-2xl md:text-3xl font-extrabold text-white tracking-wide"></h3>
+              <p id="video-board-subtitle" class="text-base md:text-lg font-bold text-amber-300"></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 items-end gap-3 mt-2">
+              <div class="md:col-span-2 flex flex-col items-center">
+                <div class="w-14 h-14 rounded-full bg-blue-900 border-2 border-white flex items-center justify-center text-2xl shadow">
+                  &#128104;&#8205;&#127979;
+                </div>
+                <span class="text-[11px] text-emerald-200 font-semibold mt-1">Teacher</span>
+              </div>
+
+              <div class="md:col-span-8 bg-white text-slate-900 rounded-2xl p-4 border-4 border-blue-600 shadow-lg">
+                <p id="video-dialogue-en" class="text-sm md:text-base font-semibold leading-relaxed"></p>
+                <p id="video-dialogue-vi" class="text-xs md:text-sm text-slate-700 mt-1.5 border-t border-slate-200 pt-1.5"></p>
+              </div>
+
+              <div class="md:col-span-2 flex flex-col items-center">
+                <div class="w-14 h-14 rounded-full bg-rose-100 border-2 border-white flex items-center justify-center text-2xl shadow">
+                  &#128105;&#8205;&#127891;
+                </div>
+                <span class="text-[11px] text-emerald-200 font-semibold mt-1">Student</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <button onclick="playSituationVideo()" class="bg-blue-700 hover:bg-blue-800 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg shadow flex items-center gap-1.5">
+              <span>&#9654;</span> Phát tình huống (có giọng đọc EN)
+            </button>
+            <button onclick="stopSpeech()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs md:text-sm font-bold px-4 py-2 rounded-lg flex items-center gap-1.5">
+              <span>&#9632;</span> Dừng
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: TIẾNG ANH TOÁN -->
+      <section id="panel-english" class="hidden space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 md:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setEnglishSubTab('lesson_vocab')" id="en-sub-lesson_vocab" class="px-3.5 py-2 rounded-full text-xs font-bold pill-active">
+                &#128216; Từ vựng bài này
+              </button>
+              <button onclick="setEnglishSubTab('patterns')" id="en-sub-patterns" class="px-3.5 py-2 rounded-full text-xs font-bold pill-inactive">
+                &#128172; Mẫu câu dạy &amp; học Toán
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs">
+              <span class="font-semibold text-slate-600">Giọng:</span>
+              <select id="tts-accent" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 font-semibold">
+                <option value="en-US">Anh – Mỹ (US)</option>
+                <option value="en-GB">Anh – Anh (UK)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="english-content-area"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: THƯ VIỆN & LAB TƯƠNG TÁC (BÀI 12: SAI SỐ & QUY TRÒN | BÀI 13: TRUNG BÌNH, TRUNG VỊ, TỨ PHÂN VỊ, MỐT) -->
+      <section id="panel-figures" class="hidden space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-5">
+          <div>
+            <h3 class="text-lg font-extrabold text-blue-950">Phòng Lab Tương Tác Trực Quan Bài 12 &amp; Bài 13</h3>
+            <p class="text-xs text-slate-500">Học sinh nhập/điều chỉnh số liệu thực tế để tính sai số tương đối, quy tròn (Bài 12) hoặc phân tích trung bình, trung vị, tứ phân vị, mốt (Bài 13).</p>
+          </div>
+
+          <!-- Lab Bài 12: Approximate value, tolerance interval, relative error & rounding -->
+          <div class="border border-blue-200 bg-blue-50/40 rounded-2xl p-4 space-y-3">
+            <div class="font-extrabold text-sm text-blue-950">Lab 1 (Bài 12): Khoảng giá trị đúng $\overline{a} \in [a-d; a+d]$, Sai số tương đối $\delta_a \le \frac{d}{|a|}$ &amp; Quy tròn</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Số gần đúng $a$:</label>
+                <input id="lab12-a" type="number" step="any" value="3574625" oninput="updateLab12()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 font-bold" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Độ chính xác $d$ ($d > 0$):</label>
+                <input id="lab12-d" type="number" step="any" value="50000" oninput="updateLab12()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 font-bold" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Hàng quy tròn (bậc $10^k$, ví dụ $5 \Rightarrow 10^5 = 100000$):</label>
+                <select id="lab12-round-pow" onchange="updateLab12()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 font-bold">
+                  <option value="100000" selected>Hàng trăm nghìn (100,000)</option>
+                  <option value="1000">Hàng nghìn (1,000)</option>
+                  <option value="100">Hàng trăm (100)</option>
+                  <option value="1">Hàng đơn vị (1)</option>
+                  <option value="0.1">Hàng phần mười (0.1)</option>
+                  <option value="0.01">Hàng phần trăm (0.01)</option>
+                </select>
+              </div>
+            </div>
+            <div id="lab12-output" class="bg-white border border-blue-200 rounded-xl p-3.5 text-xs md:text-sm space-y-1.5 text-slate-800"></div>
+          </div>
+
+          <!-- Lab Bài 13: Mean, Median, Quartiles (Q1, Q2, Q3) & Mode -->
+          <div class="border border-emerald-200 bg-emerald-50/40 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-extrabold text-sm text-emerald-950">Lab 2 (Bài 13): Số trung bình $\overline{x}$, Trung vị $M_e$, Tứ phân vị $Q_1, Q_2, Q_3$ &amp; Mốt $M_o$</div>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button onclick="setLab13Preset('4, 4, 4, 4, 4, 20')" class="bg-white hover:bg-emerald-100 border border-emerald-300 px-2.5 py-1 rounded-lg font-bold">Lương (4,4,4,4,4,20)</button>
+                <button onclick="setLab13Preset('48, 53, 51, 31, 53, 112, 52')" class="bg-white hover:bg-emerald-100 border border-emerald-300 px-2.5 py-1 rounded-lg font-bold">Cá voi (n=7)</button>
+                <button onclick="setLab13Preset('58, 74, 92, 81, 97, 88, 75, 69, 87, 69, 75, 77')" class="bg-white hover:bg-emerald-100 border border-emerald-300 px-2.5 py-1 rounded-lg font-bold">Điểm thi (n=12)</button>
+              </div>
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block text-xs mb-1">Nhập mẫu số liệu (cách nhau bởi dấu phẩy):</label>
+              <input id="lab13-data" type="text" value="48, 53, 51, 31, 53, 112, 52" oninput="updateLab13()"
+                class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold" />
+            </div>
+            <div id="lab13-output" class="bg-white border border-emerald-200 rounded-xl p-3.5 text-xs md:text-sm space-y-1.5 text-slate-800"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: GIAO BÀI TẬP & CHẤM ĐIỂM TỰ ĐỘNG -->
+      <section id="panel-assignment" class="hidden space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-blue-950">Giao Bài Tập Nhanh &amp; Chấm Tự Động (Bài 12 &amp; Bài 13)</h3>
+              <p class="text-xs text-slate-500">Học sinh điền họ tên, lớp, làm bài trắc nghiệm song ngữ và nộp bài để nhận điểm cùng lời giải chi tiết.</p>
+            </div>
+            <span id="assign-lesson-badge" class="bg-indigo-100 text-indigo-900 text-xs font-extrabold px-3 py-1 rounded-full"></span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-blue-50/60 border border-blue-200 rounded-xl p-3.5 text-xs">
+            <div>
+              <label class="font-bold text-blue-950 block mb-1">Họ và tên (Student Name) *</label>
+              <input id="assign-stu-name" type="text" placeholder="Ví dụ: Trần Gia Hân" class="w-full bg-white border border-blue-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="font-bold text-blue-950 block mb-1">Lớp (Class) *</label>
+              <input id="assign-stu-class" type="text" placeholder="Ví dụ: 10A1" class="w-full bg-white border border-blue-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div class="flex items-end">
+              <button onclick="submitAssignment()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm py-2 px-4 rounded-lg shadow">
+                &#10004; Nộp bài &amp; Xem điểm
+              </button>
+            </div>
+          </div>
+
+          <div id="assign-result-banner" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 text-sm font-bold text-emerald-950"></div>
+          <div id="assign-questions-area" class="space-y-4"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL THÊM CÂU HỎI -->
+  <div id="modal-question" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 space-y-3 shadow-xl">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-extrabold text-base text-blue-950">Thêm Câu Hỏi Song Ngữ (Việt &amp; Anh)</h3>
+        <button onclick="closeModal('modal-question')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <input id="nq-vi" type="text" placeholder="Câu hỏi tiếng Việt *" class="w-full border border-slate-300 rounded-lg p-2" />
+        <input id="nq-en" type="text" placeholder="Question in English *" class="w-full border border-blue-200 bg-blue-50/30 rounded-lg p-2" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="nq-opt0" type="text" placeholder="Đáp án A" class="border border-slate-300 rounded-lg p-2" />
+          <input id="nq-opt1" type="text" placeholder="Đáp án B" class="border border-slate-300 rounded-lg p-2" />
+          <input id="nq-opt2" type="text" placeholder="Đáp án C" class="border border-slate-300 rounded-lg p-2" />
+          <input id="nq-opt3" type="text" placeholder="Đáp án D" class="border border-slate-300 rounded-lg p-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="nq-ans" class="border border-slate-300 rounded-lg p-2">
+            <option value="0">Đáp án đúng: A</option>
+            <option value="1">Đáp án đúng: B</option>
+            <option value="2">Đáp án đúng: C</option>
+            <option value="3">Đáp án đúng: D</option>
+          </select>
+          <input id="nq-exp" type="text" placeholder="Giải thích ngắn gọn..." class="border border-slate-300 rounded-lg p-2" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-question')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">Hủy</button>
+        <button onclick="saveNewQuestion()" class="px-4 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white">Lưu câu hỏi</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const COMPETENCY_CODES = [
+  { code: "1.1.NC1a", label: "Khai thác thông tin, dữ liệu số" },
+  { code: "1.1.NC1b", label: "Tìm kiếm & trích xuất dữ liệu số" },
+  { code: "2.1.NC1a", label: "Tương tác với học liệu số & Quiz" },
+  { code: "5.2.NC1b", label: "Sử dụng máy tính cầm tay / công cụ số tính toán" },
+  { code: "6.2.NC1a", label: "Khai thác tình huống & học liệu AI" }
+];
+
+const DEFAULT_CHAP5_DATA = {
+  lessons: [
+    {
+      id: "bai-12",
+      chapterVi: "Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      chapterEn: "Chapter V. Numerical Characteristics of Ungrouped Data",
+      chapterPeriods: "Bài 12 & Bài 13 · Kết nối tri thức",
+      titleVi: "BÀI 12: SỐ GẦN ĐÚNG VÀ SAI SỐ",
+      titleEn: "LESSON 12: APPROXIMATE VALUES AND ERRORS",
+      periods: 2,
+      selectedCompetencies: ["1.1.NC1b", "2.1.NC1a", "5.2.NC1b", "6.2.NC1a"],
+      digitalIntegration: "6.2.NC1a & 2.1.NC1a: Khai thác tình huống chiều cao đỉnh Everest qua học liệu số & tương tác trắc nghiệm. 5.2.NC1b: Sử dụng máy tính cầm tay tính giá trị gần đúng biểu thức vô tỉ (như $2^9\\sqrt{3}$), đánh giá sai số tương đối $\\delta_a \\le \\frac{d}{|a|}$ và quy tròn số gần đúng.",
+      knowledgeVi: [
+        "Hiểu khái niệm số đúng $\\overline{a}$, số gần đúng $a$, sai số tuyệt đối $\\Delta_a = |\\overline{a} - a|$ và độ chính xác $d$.",
+        "Xác định khoảng chứa số đúng $\\overline{a} \\in [a - d; a + d]$ khi viết $\\overline{a} = a \\pm d$.",
+        "Tính và đánh giá sai số tương đối $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$ để so sánh chất lượng phép đo/tính toán.",
+        "Xác định số quy tròn của số gần đúng với độ chính xác cho trước; sử dụng máy tính cầm tay tính toán với số gần đúng."
+      ],
+      knowledgeEn: [
+        "Understand exact value $\\overline{a}$, approximate value $a$, absolute error $\\Delta_a = |\\overline{a} - a|$, and accuracy bound $d$.",
+        "Identify the interval $[a - d; a + d]$ containing $\\overline{a}$ from the notation $\\overline{a} = a \\pm d$.",
+        "Compute and bound relative error $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$ to compare measurement/calculation quality.",
+        "Round approximate values to a given accuracy and use a scientific calculator to compute approximate values."
+      ],
+      competenciesGeneralVi: [
+        "Tự chủ, tự học qua các hoạt động khám phá, luyện tập và vận dụng thực tế.",
+        "Giao tiếp và hợp tác song ngữ Việt – Anh trong thảo luận cặp đôi và nhóm."
+      ],
+      competenciesGeneralEn: [
+        "Self-directed learning through exploration, practice, and real-world applications.",
+        "Bilingual Vietnamese – English communication and teamwork."
+      ],
+      competenciesMathVi: [
+        "Tư duy và lập luận toán học: phân biệt số đúng và số gần đúng, đánh giá sai số qua bất đẳng thức.",
+        "Mô hình hóa toán học & sử dụng công cụ: thang đo dụng cụ, bao bì khối lượng ($5 \\pm 0,2\\text{ kg}$), dân số, tuổi vũ trụ và máy tính cầm tay."
+      ],
+      competenciesMathEn: [
+        "Mathematical reasoning: distinguish exact vs. approximate values and bound errors.",
+        "Mathematical modeling & tools: measurement scales, tolerances ($5 \\pm 0.2\\text{ kg}$), population data, age of the universe, and calculators."
+      ],
+      qualitiesVi: [
+        "Cẩn thận, chính xác khi làm tròn và đánh giá sai số; tôn trọng ý kiến thảo luận nhóm."
+      ],
+      qualitiesEn: [
+        "Carefulness and precision in rounding and error bounding; respect for peers."
+      ],
+      equipmentVi: "GV: Kế hoạch bài dạy, SGK, SBT Toán 10 (Kết nối tri thức), Slide trình chiếu, Lab tương tác, bộ câu hỏi trắc nghiệm.<br/>HS: SGK, SBT, vở ghi, máy tính cầm tay.",
+      equipmentEn: "Teacher: Lesson plan, Grade 10 textbook & workbook (KNTT), slides, interactive lab, quiz items.<br/>Students: Textbook, workbook, notebook, scientific calculator.",
+      homeworkVi: "• Ghi nhớ công thức $\\Delta_a = |\\overline{a} - a|$, $\\overline{a} = a \\pm d \\Leftrightarrow a - d \\le \\overline{a} \\le a + d$, $\\delta_a \\le \\frac{d}{|a|}$ và quy tắc quy tròn.<br/>• Hoàn thành Bài tập 5.1 – 5.6 (SGK – tr.77) và bài tập tương ứng trong SBT.<br/>• Chuẩn bị bài mới: “Bài 13: Các số đặc trưng đo xu thế trung tâm”.",
+      homeworkEn: "• Review $\\Delta_a = |\\overline{a} - a|$, $\\overline{a} = a \\pm d \\Leftrightarrow a - d \\le \\overline{a} \\le a + d$, $\\delta_a \\le \\frac{d}{|a|}$, and rounding rules.<br/>• Complete Exercises 5.1 – 5.6 (Textbook p. 77) and workbook tasks.<br/>• Prepare Lesson 13: Measures of Central Tendency.",
+      videoTitleEn: "Approximate Values and Errors — Mount Everest",
+      videoDialogueEn: "Various heights of Mount Everest have been reported, such as 8845 m, 8848.13 m, 8844.43 m, and 8850 m. Why do different measurements arise, and how do we evaluate accuracy and rounding?",
+      videoDialogueVi: "Chiều cao đỉnh Everest từng được công bố với nhiều con số khác nhau (8845 m; 8848,13 m; 8844,43 m; 8850 m...). Vì sao có sự sai khác và làm sao đánh giá độ chính xác, quy tròn số gần đúng?",
+      activities: [
+        {
+          id: "act-12-1",
+          headerVi: "1. HOẠT ĐỘNG KHỞI ĐỘNG & MỤC 1: SỐ GẦN ĐÚNG",
+          headerEn: "1. WARM-UP & SECTION 1: APPROXIMATE VALUES",
+          subTitleVi: "Chiều cao đỉnh Everest, đo thể tích bằng ống đong & số gần đúng của số vô tỉ",
+          subTitleEn: "Mount Everest height, measuring cylinder activity, and irrational approximations",
+          goalVi: "HS nhận biết được nhu cầu dùng số gần đúng, phân biệt số đúng $\\overline{a}$ và số gần đúng $a$, biết dùng máy tính cầm tay tính giá trị gần đúng.",
+          goalEn: "Students see why approximate values are needed, distinguish exact $\\overline{a}$ from approximate $a$, and use a calculator for approximations.",
+          contentVi: "• Mở đầu: Các số công bố chiều cao đỉnh Everest ($8845\\text{ m}; 8848,13\\text{ m}; 8844,43\\text{ m}; 8850\\text{ m}$...) đều là số gần đúng; $8848,13\\text{ m}$ gần với $8848,86\\text{ m}$ hơn.<br/>• Ví dụ 1: Đường chéo hình vuông cạnh $1$ có độ dài đúng là $\\sqrt{2}$; $1,41$ là số gần đúng của $\\sqrt{2}$.<br/>• Luyện tập 1: Chu vi đường tròn bán kính $1\\text{ cm}$ là $2\\pi\\text{ (cm)}$; lấy $\\pi \\approx 3,14$ thì số gần đúng là $6,28\\text{ cm}$.<br/>• Chú ý: Dùng máy tính cầm tay tính giá trị gần đúng biểu thức chứa số vô tỉ như $2^9\\sqrt{3} \\approx 886,810$ (làm tròn 3 chữ số thập phân).",
+          contentEn: "• Warm-up: Reported heights of Mount Everest ($8845\\text{ m}, 8848.13\\text{ m}, 8844.43\\text{ m}, 8850\\text{ m}$...) are approximate values; $8848.13\\text{ m}$ is closer to $8848.86\\text{ m}$.<br/>• Example 1: Diagonal of a unit square is $\\sqrt{2}$ (exact); $1.41$ is an approximate value of $\\sqrt{2}$.<br/>• Practice 1: Circumference of circle of radius $1\\text{ cm}$ is $2\\pi\\text{ cm}$; with $\\pi \\approx 3.14$, an approximate value is $6.28\\text{ cm}$.<br/>• Calculator note: Use a scientific calculator to approximate irrational expressions such as $2^9\\sqrt{3} \\approx 886.810$ (to 3 decimal places).",
+          thinkQuestionVi: "Trong hai số đo $13\\text{ cm}^3$ và $13,1\\text{ cm}^3$ ở HĐ2–HĐ3, số nào gần thể tích thực $\\overline{a}$ hơn và vì sao?",
+          thinkQuestionEn: "Between $13\\text{ cm}^3$ and $13.1\\text{ cm}^3$ in the cylinder activity, which is closer to the exact volume $\\overline{a}$ and why?",
+          englishStatement: "When the exact value $\\overline{a}$ is unknown or inconvenient, we use an approximate value $a$ close to $\\overline{a}$.",
+          productVi: "HS xác định đúng số đúng, số gần đúng và bấm máy tính tìm giá trị gần đúng chuẩn xác.",
+          productEn: "Students correctly identify exact and approximate values and compute approximations on a calculator.",
+          steps: [
+            {
+              time: "20'",
+              gv: "Chiếu tình huống Everest, hướng dẫn HĐ1–HĐ3, Ví dụ 1, Luyện tập 1 và cách bấm máy tính cầm tay lấy giá trị gần đúng.",
+              gvEn: "Present the Everest opener, guide Activities 1–3, Example 1, Practice 1, and calculator approximation.",
+              hs: "Quan sát, trả lời câu hỏi, giải Luyện tập 1 và thực hành bấm máy tính trên lớp.",
+              hsEn: "Observe, answer prompts, solve Practice 1, and practice calculator steps."
+            }
+          ]
+        },
+        {
+          id: "act-12-2",
+          headerVi: "2. SAI SỐ TUYỆT ĐỐI – SAI SỐ TƯƠNG ĐỐI & 3. QUY TRÒN SỐ GẦN ĐÚNG",
+          headerEn: "2. ABSOLUTE & RELATIVE ERROR AND 3. ROUNDING APPROXIMATE VALUES",
+          subTitleVi: "Độ chính xác $d$, sai số tương đối $\\delta_a$, quy tắc quy tròn & bài toán thực tế",
+          subTitleEn: "Accuracy $d$, relative error $\\delta_a$, rounding rules, and real-life problems",
+          goalVi: "HS vận dụng $\\overline{a} = a \\pm d \\Leftrightarrow a - d \\le \\overline{a} \\le a + d$, so sánh chất lượng bằng $\\delta_a \\le \\frac{d}{|a|}$ và quy tròn số gần đúng chính xác.",
+          goalEn: "Students apply $\\overline{a} = a \\pm d \\Leftrightarrow a - d \\le \\overline{a} \\le a + d$, compare precision via $\\delta_a \\le \\frac{d}{|a|}$, and round accurately.",
+          contentVi: "• Sai số tuyệt đối: $\\Delta_a = |\\overline{a} - a|$. Nếu $\\Delta_a \\le d$ thì $a - d \\le \\overline{a} \\le a + d$, viết $\\overline{a} = a \\pm d$ ($d$ là độ chính xác). Ví dụ 2: Bao gạo $5 \\pm 0,2\\text{ kg} \\Rightarrow \\overline{a} \\in [4,8; 5,2]\\text{ kg}$. Luyện tập 2: Nhân tế bào $5 \\pm 0,3\\text{ }\mu\\text{m} \\Rightarrow \\overline{a} \\in [4,7; 5,3]\\text{ }\mu\\text{m}$.<br/>• Sai số tương đối: $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$. Ví dụ 3: Dân số $3\\,574\\,625 \\pm 50\\,000 \\Rightarrow \\delta_a \\le \\frac{50\\,000}{3\\,574\\,625} \\approx 1,4\\%$. Vận dụng: Tuổi vũ trụ $13,807 \\pm 0,026$ ($\\approx 0,19\\%$) và $13,799 \\pm 0,021$ ($\\approx 0,15\\%$) $\\Rightarrow$ phương pháp 2 chính xác hơn.<br/>• Quy tròn số gần đúng: Khi cho $a$ với độ chính xác $d$ mà không nêu hàng làm tròn, ta quy tròn đến hàng thấp nhất mà $d$ nhỏ hơn $1$ đơn vị của hàng đó. Luyện tập 4: a) $11\\,251\\,900 \\pm 300 \\to 11\\,252\\,000$; b) $18,2857 \\pm 0,012 \\to 18,3$.",
+          contentEn: "• Absolute error: $\\Delta_a = |\\overline{a} - a|$. If $\\Delta_a \\le d$, then $a - d \\le \\overline{a} \\le a + d$, written $\\overline{a} = a \\pm d$ ($d$ is accuracy). Ex 2: Rice bag $5 \\pm 0.2\\text{ kg} \\Rightarrow \\overline{a} \\in [4.8; 5.2]\\text{ kg}$. Practice 2: Cell nucleus $5 \\pm 0.3\\text{ }\mu\\text{m} \\Rightarrow \\overline{a} \\in [4.7; 5.3]\\text{ }\mu\\text{m}$.<br/>• Relative error: $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$. Ex 3: Population $3{,}574{,}625 \\pm 50{,}000 \\Rightarrow \\delta_a \\le \\frac{50{,}000}{3{,}574{,}625} \\approx 1.4\\%$. Application: Universe age $13.807 \\pm 0.026$ ($\\approx 0.19\\%$) vs. $13.799 \\pm 0.021$ ($\\approx 0.15\\%$) $\\Rightarrow$ method 2 is more accurate.<br/>• Rounding approximate values: Round $a$ with accuracy $d$ to the lowest place whose unit is greater than $d$. Practice 4: a) $11{,}251{,}900 \\pm 300 \\to 11{,}252{,}000$; b) $18.2857 \\pm 0.012 \\to 18.3$.",
+          thinkQuestionVi: "Vì sao dây chuyền A ($5 \\pm 0,2\\text{ kg}$) có độ chính xác $d = 0,2 < 0,5$ nhưng khi so với dây chuyền B ($20 \\pm 0,5\\text{ kg}$) ta phải so sánh sai số tương đối?",
+          thinkQuestionEn: "Why does line A ($5 \\pm 0.2\\text{ kg}$) have a smaller $d$ than line B ($20 \\pm 0.5\\text{ kg}$), yet relative error is used to compare their quality?",
+          englishStatement: "The relative error satisfies $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$; a smaller relative error bound indicates higher relative precision.",
+          productVi: "HS giải thành thạo các bài toán xác định khoảng sai số, sai số tương đối, quy tròn và Bài 5.1 – 5.6 SGK.",
+          productEn: "Students solve error interval, relative error, rounding problems, and Exercises 5.1–5.6.",
+          steps: [
+            {
+              time: "25'",
+              gv: "Giảng Sai số tuyệt đối, Sai số tương đối, Quy tròn số gần đúng; hướng dẫn Ví dụ 2–5, Luyện tập 2–4, Vận dụng và chữa Bài 5.1–5.6.",
+              gvEn: "Teach absolute error, relative error, and rounding; guide Examples 2–5, Practices 2–4, Application, and Exercises 5.1–5.6.",
+              hs: "Thảo luận nhóm đôi, tính sai số tương đối, quy tròn số và trình bày bài giải.",
+              hsEn: "Work in pairs, calculate relative error, round numbers, and present solutions."
+            }
+          ]
+        }
+      ],
+      vocab: [
+        { term: "approximate value", ipa: "/əˈprɒksɪmət ˈvæljuː/", pos: "n.", meaning: "số gần đúng", example: "The number 3.14 is an approximate value of pi." },
+        { term: "exact value", ipa: "/ɪɡˈzækt ˈvæljuː/", pos: "n.", meaning: "số đúng", example: "The exact value of the diagonal of a unit square is the square root of two." },
+        { term: "absolute error", ipa: "/ˈæbsəluːt ˈerər/", pos: "n.", meaning: "sai số tuyệt đối", example: "The absolute error is the distance between the exact value and the approximate value." },
+        { term: "relative error", ipa: "/ˈrelətɪv ˈerər/", pos: "n.", meaning: "sai số tương đối", example: "The relative error is at most d divided by the absolute value of a." },
+        { term: "accuracy", ipa: "/ˈækjərəsi/", pos: "n.", meaning: "độ chính xác", example: "The mass is recorded with an accuracy of 0.2 kilograms." },
+        { term: "rounded value", ipa: "/ˈraʊndɪd ˈvæljuː/", pos: "n.", meaning: "số quy tròn", example: "Rounding 18.2857 to the tenths place gives the rounded value 18.3." }
+      ],
+      questions: [
+        {
+          id: "q12-1",
+          vi: "Gọi $\\overline{a}$ là số đúng, $a$ là số gần đúng của $\\overline{a}$. Sai số tuyệt đối $\\Delta_a$ được tính bởi công thức nào?",
+          en: "Let $\\overline{a}$ be the exact value and $a$ be an approximate value. What is the formula for the absolute error $\\Delta_a$?",
+          optionsVi: ["$\\Delta_a = \\overline{a} - a$", "$\\Delta_a = |\\overline{a} - a|$", "$\\Delta_a = \\frac{|\\overline{a} - a|}{|a|}$", "$\\Delta_a = \\overline{a} + a$"],
+          optionsEn: ["$\\Delta_a = \\overline{a} - a$", "$\\Delta_a = |\\overline{a} - a|$", "$\\Delta_a = \\frac{|\\overline{a} - a|}{|a|}$", "$\\Delta_a = \\overline{a} + a$"],
+          answer: 1,
+          explanationVi: "Sai số tuyệt đối là $\\Delta_a = |\\overline{a} - a|$.",
+          explanationEn: "Absolute error is defined as $\\Delta_a = |\\overline{a} - a|$."
+        },
+        {
+          id: "q12-2",
+          vi: "Kết quả đo chiều dài là $\\overline{a} = 12,345 \\pm 0,02\\text{ cm}$. Khi đó số đúng $\\overline{a}$ nằm trong đoạn nào?",
+          en: "A length measurement is $\\overline{a} = 12.345 \\pm 0.02\\text{ cm}$. Which interval contains the exact value $\\overline{a}$?",
+          optionsVi: ["$[12,325; 12,365]$", "$[12,32; 12,37]$", "$[12,343; 12,347]$", "$[12,30; 12,39]$"],
+          optionsEn: ["$[12.325; 12.365]$", "$[12.32; 12.37]$", "$[12.343; 12.347]$", "$[12.30; 12.39]$"],
+          answer: 0,
+          explanationVi: "$\\overline{a} \\in [12,345 - 0,02; 12,345 + 0,02] = [12,325; 12,365]$.",
+          explanationEn: "$\\overline{a} \\in [12.345 - 0.02; 12.345 + 0.02] = [12.325; 12.365]$."
+        },
+        {
+          id: "q12-3",
+          vi: "Số quy tròn của số gần đúng $a = 284\\,563$ với độ chính xác $d = 300$ là:",
+          en: "What is the rounded value of $a = 284{,}563$ with accuracy $d = 300$?",
+          optionsVi: ["$284\\,600$", "$284\\,000$", "$284\\,500$", "$285\\,000$"],
+          optionsEn: ["$284{,}600$", "$284{,}000$", "$284{,}500$", "$285{,}000$"],
+          answer: 3,
+          explanationVi: "Vì $d = 300$ nên làm tròn đến hàng nghìn ($284\\,563 \\to 285\\,000$).",
+          explanationEn: "Since $d = 300$, we round to the thousands place: $284{,}563 \\to 285{,}000$."
+        },
+        {
+          id: "q12-4",
+          vi: "Sai số tương đối của số gần đúng $a$ với độ chính xác $d$ thỏa mãn bất đẳng thức nào?",
+          en: "Which inequality bounds the relative error of an approximate value $a$ with accuracy $d$?",
+          optionsVi: ["$\\delta_a \\le \\frac{d}{|a|}$", "$\\delta_a \\le d|a|$", "$\\delta_a \\le \\frac{|a|}{d}$", "$\\delta_a \\le 1 - \\frac{d}{|a|}$"],
+          optionsEn: ["$\\delta_a \\le \\frac{d}{|a|}$", "$\\delta_a \\le d|a|$", "$\\delta_a \\le \\frac{|a|}{d}$", "$\\delta_a \\le 1 - \\frac{d}{|a|}$"],
+          answer: 0,
+          explanationVi: "Vì $\\Delta_a \\le d$ nên $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$.",
+          explanationEn: "Since $\\Delta_a \\le d$, we have $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$."
+        }
+      ]
+    },
+    {
+      id: "bai-13",
+      chapterVi: "Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      chapterEn: "Chapter V. Numerical Characteristics of Ungrouped Data",
+      chapterPeriods: "Bài 12 & Bài 13 · Kết nối tri thức",
+      titleVi: "BÀI 13: CÁC SỐ ĐẶC TRƯNG ĐO XU THẾ TRUNG TÂM",
+      titleEn: "LESSON 13: MEASURES OF CENTRAL TENDENCY",
+      periods: 2,
+      selectedCompetencies: ["1.1.NC1b", "2.1.NC1a", "5.2.NC1b", "6.2.NC1a"],
+      digitalIntegration: "6.2.NC1a & 1.1.NC1b: Phân tích dữ liệu khảo sát học tập hai lớp A và B, số liệu thực tế về sách đọc, thu nhập, chiều dài cá voi, cỡ giày và chỗ ngồi sân vận động. 5.2.NC1b & 2.1.NC1a: Tính nhanh $\\overline{x}, M_e, Q_1, Q_2, Q_3, M_o$ trên máy tính cầm tay & Lab tương tác.",
+      knowledgeVi: [
+        "Tính được số trung bình $\\overline{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}$ (và theo bảng tần số $\\overline{x} = \\frac{m_1x_1 + \\dots + m_kx_k}{n}$).",
+        "Xác định trung vị $M_e$ của mẫu số liệu đã sắp xếp theo thứ tự không giảm (trường hợp $n$ lẻ và $n$ chẵn) và hiểu vai trò khi có giá trị bất thường.",
+        "Tìm các tứ phân vị $Q_1, Q_2, Q_3$ chia mẫu số liệu thành 4 phần (mỗi phần 25% giá trị; khi $n$ lẻ không lấy $Q_2$ vào hai nửa).",
+        "Tìm mốt $M_o$ (giá trị có tần số lớn nhất) và lựa chọn số đặc trưng phù hợp cho từng ngữ cảnh."
+      ],
+      knowledgeEn: [
+        "Calculate the mean $\\overline{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}$ (and frequency table mean $\\overline{x} = \\frac{m_1x_1 + \\dots + m_kx_k}{n}$).",
+        "Find the median $M_e$ of ordered data (odd and even $n$) and explain its robustness against outliers.",
+        "Determine quartiles $Q_1, Q_2, Q_3$ dividing ordered data into four quarters (excluding $Q_2$ from both halves when $n$ is odd).",
+        "Identify the mode(s) $M_o$ (highest frequency) and select an appropriate central measure in context."
+      ],
+      competenciesGeneralVi: [
+        "Tự chủ, hợp tác nhóm đôi/nhóm nhỏ qua HĐ1–HĐ5, Luyện tập, Vận dụng và bài tập 5.7–5.10."
+      ],
+      competenciesGeneralEn: [
+        "Autonomy and pair/group collaboration across Activities 1–5, Practices, Applications, and Exercises 5.7–5.10."
+      ],
+      competenciesMathVi: [
+        "Tư duy và lập luận toán học: sắp xếp dữ liệu theo thứ tự không giảm, phát hiện giá trị bất thường và so sánh theo từng tiêu chí.",
+        "Mô hình hóa toán học: phân tích hiệu quả học tập lớp A và B, thu nhập công ty, cỡ giày cửa hàng, sức chứa sân vận động."
+      ],
+      competenciesMathEn: [
+        "Mathematical reasoning: order data non-decreasingly, spot outliers, and compare criteria.",
+        "Mathematical modeling: compare study methods of classes A & B, company salaries, shoe sizes, and stadium seating."
+      ],
+      qualitiesVi: [
+        "Trung thực, khách quan khi phân tích số liệu và rút ra kết luận khoa học."
+      ],
+      qualitiesEn: [
+        "Objectivity and care when analyzing data and drawing conclusions."
+      ],
+      equipmentVi: "GV: Kế hoạch bài dạy, SGK, SBT Toán 10 (Kết nối tri thức), Slide trình chiếu, Lab tương tác, bộ câu hỏi trắc nghiệm.<br/>HS: SGK, SBT, vở ghi, máy tính cầm tay.",
+      equipmentEn: "Teacher: Lesson plan, Grade 10 textbook & workbook (KNTT), slides, interactive lab, quiz items.<br/>Students: Textbook, workbook, notebook, scientific calculator.",
+      homeworkVi: "• Ghi nhớ công thức tính $\\overline{x}$, quy tắc tìm $M_e$, $Q_1, Q_2, Q_3$ và khái niệm $M_o$.<br/>• Hoàn thành Bài tập 5.7 – 5.10 (SGK – tr.82) và bài tập tương ứng trong SBT.<br/>• Chuẩn bị bài mới: “Bài 14: Các số đặc trưng đo độ phân tán”.",
+      homeworkEn: "• Review mean $\\overline{x}$, median $M_e$, quartiles $Q_1, Q_2, Q_3$, and mode $M_o$.<br/>• Complete Exercises 5.7 – 5.10 (Textbook p. 82) and workbook exercises.<br/>• Prepare Lesson 14: Measures of Dispersion.",
+      videoTitleEn: "Measures of Central Tendency — Comparing Classes A & B",
+      videoDialogueEn: "Two English teaching methods are used in Classes A and B with similar initial levels. Based on the survey scores, how do mean, median, quartiles, and mode help us compare them?",
+      videoDialogueVi: "Hai phương pháp học tiếng Anh áp dụng cho lớp A và lớp B có trình độ tương đương. Dựa vào điểm khảo sát, các số đặc trưng đo xu thế trung tâm giúp ta phân tích và so sánh như thế nào?",
+      activities: [
+        {
+          id: "act-13-1",
+          headerVi: "1. SỐ TRUNG BÌNH VÀ TRUNG VỊ (TIẾT 1)",
+          headerEn: "1. MEAN AND MEDIAN (PERIOD 1)",
+          subTitleVi: "HĐ1–HĐ3, Ví dụ 1 (số sách đọc), Ví dụ 2 (thu nhập công ty) & Luyện tập 2 (cá voi)",
+          subTitleEn: "Activities 1–3, Example 1 (books read), Example 2 (salaries) & Practice 2 (whales)",
+          goalVi: "HS tính được số trung bình $\\overline{x}$ và trung vị $M_e$, giải thích được ý nghĩa và vì sao trung vị phù hợp hơn khi có giá trị bất thường.",
+          goalEn: "Students calculate mean $\\overline{x}$ and median $M_e$, explain their meanings, and see why median fits data with outliers.",
+          contentVi: "• Số trung bình: $\\overline{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}$; với bảng tần số: $\\overline{x} = \\frac{m_1x_1 + \\dots + m_kx_k}{n}$ ($n = m_1 + \\dots + m_k$). Điểm khảo sát: Lớp A có $\\overline{x}_A = 5,92$, Lớp B có $\\overline{x}_B = 6,28$. Ví dụ 1: trung bình đọc $\\frac{133}{40} = 3,325$ cuốn.<br/>• Trung vị: Sắp xếp mẫu số liệu theo thứ tự không giảm; $n$ lẻ lấy số chính giữa, $n$ chẵn lấy trung bình cộng hai số chính giữa. HĐ3: Thu nhập 1 giám đốc ($20$) và 5 nhân viên ($4,4,4,4,4$) có trung bình $\\approx 6,67$ triệu nhưng trung vị là $4$ triệu (phản ánh đúng thu nhập nhân viên hơn). Luyện tập 2: Chiều dài 7 cá voi ($31; 48; 51; 52; 53; 53; 112$) có trung bình $\\approx 57,14$, trung vị $52$ (phù hợp hơn vì $112$ là giá trị bất thường).",
+          contentEn: "• Mean: $\\overline{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}$; frequency table: $\\overline{x} = \\frac{m_1x_1 + \\dots + m_kx_k}{n}$ ($n = m_1 + \\dots + m_k$). Survey scores: Class A mean is $5.92$, Class B mean is $6.28$. Ex 1: mean books read is $\\frac{133}{40} = 3.325$.<br/>• Median: Sort data non-decreasingly; middle value for odd $n$, average of two middle values for even $n$. Act 3: Salaries ($4,4,4,4,4,20$ million VND) have mean $\\approx 6.67$ but median $4$ (better represents typical staff salary). Practice 2: 7 whales ($31; 48; 51; 52; 53; 53; 112$) have mean $\\approx 57.14$ and median $52$ (better because $112$ is an outlier).",
+          thinkQuestionVi: "Nếu lương giám đốc tăng từ $20$ triệu lên $50$ triệu đồng trong HĐ3 thì số trung bình và trung vị thay đổi thế nào?",
+          thinkQuestionEn: "If the director's salary rises from $20$ to $50$ million VND in Activity 3, how do the mean and median change?",
+          englishStatement: "The median is the middle value of ordered data and is not strongly affected by extreme values or outliers.",
+          productVi: "HS tính đúng số trung bình, trung vị và chọn được đại diện phù hợp.",
+          productEn: "Students accurately find mean and median and choose a suitable center measure.",
+          steps: [
+            {
+              time: "45'",
+              gv: "Hướng dẫn HĐ1–HĐ3, Ví dụ 1–2, Luyện tập 2, nhấn mạnh 'Sắp xếp trước – Tính sau' và vai trò của trung vị khi có giá trị bất thường.",
+              gvEn: "Guide Activities 1–3, Examples 1–2, Practice 2; emphasize sorting data first and median resistance to outliers.",
+              hs: "Thảo luận nhóm đôi, tính số trung bình và trung vị, giải thích ý nghĩa thực tế.",
+              hsEn: "Discuss in pairs, compute mean and median, and explain real-world meaning."
+            }
+          ]
+        },
+        {
+          id: "act-13-2",
+          headerVi: "2. TỨ PHÂN VỊ & 3. MỐT (TIẾT 2 + LUYỆN TẬP + VẬN DỤNG)",
+          headerEn: "2. QUARTILES & 3. MODE (PERIOD 2 + PRACTICE + APPLICATION)",
+          subTitleVi: "HĐ4–HĐ5, Ví dụ 3–4, Vận dụng so sánh lớp A & B và Bài tập 5.7 – 5.10",
+          subTitleEn: "Activities 4–5, Examples 3–4, Class A vs. B application, and Exercises 5.7–5.10",
+          goalVi: "HS tìm được $Q_1, Q_2, Q_3$ và $M_o$, biết phân tích so sánh lớp A và B theo từng tiêu chí và hoàn thành Bài 5.7 – 5.10.",
+          goalEn: "Students find $Q_1, Q_2, Q_3$ and $M_o$, compare Classes A and B across measures, and complete Exercises 5.7–5.10.",
+          contentVi: "• Tứ phân vị ($Q_1, Q_2, Q_3$): Sắp xếp không giảm; $Q_2$ là trung vị; $Q_1$ là trung vị nửa trái (không gồm $Q_2$ nếu $n$ lẻ); $Q_3$ là trung vị nửa phải (không gồm $Q_2$ nếu $n$ lẻ). HĐ4 ($n=12$): ngưỡng phân loại $71,5$; $76$; $87,5$. Ví dụ 3 ($n=20$): $Q_1 = 135; Q_2 = 180; Q_3 = 205$.<br/>• Mốt ($M_o$): Giá trị xuất hiện với tần số lớn nhất (có thể không duy nhất hoặc không có). HĐ5: Cỡ giày bán chạy nhất là $39$ nên cửa hàng nên nhập cỡ $39$ nhiều nhất.<br/>• Vận dụng (Lớp A &amp; B, $n=25$): Cả hai đều có trung vị $6$ và mốt $7$, nhưng điểm trung bình lớp B ($6,28$) cao hơn lớp A ($5,92$) $\\Rightarrow$ kết luận phụ thuộc tiêu chí so sánh.",
+          contentEn: "• Quartiles ($Q_1, Q_2, Q_3$): Sort non-decreasingly; $Q_2$ is median; $Q_1$ is median of lower half (excluding $Q_2$ if $n$ is odd); $Q_3$ is median of upper half (excluding $Q_2$ if $n$ is odd). Act 4 ($n=12$): thresholds $71.5$, $76$, $87.5$. Ex 3 ($n=20$): $Q_1 = 135, Q_2 = 180, Q_3 = 205$.<br/>• Mode ($M_o$): Value with the highest frequency (may have multiple modes or none). Act 5: Shoe size $39$ is most frequent, so stock size $39$ most.<br/>• Application (Classes A &amp; B, $n=25$): Both have median $6$ and mode $7$, while Class B has higher mean ($6.28 > 5.92$) $\\Rightarrow$ conclusions depend on the chosen criterion.",
+          thinkQuestionVi: "Vì sao khi dùng trung vị hoặc mốt để so sánh lớp A và lớp B trong Vận dụng lại chưa phân biệt được hai lớp, trong khi điểm trung bình thì có?",
+          thinkQuestionEn: "Why do median and mode tie for Classes A and B in the application while the mean distinguishes them?",
+          englishStatement: "Quartiles $Q_1, Q_2, Q_3$ divide ordered data into four quarters, and the mode is the value with the greatest frequency.",
+          productVi: "HS tính đúng $Q_1, Q_2, Q_3, M_o$ và giải hoàn chỉnh Bài 5.7 – 5.10 SGK.",
+          productEn: "Students accurately find $Q_1, Q_2, Q_3, M_o$ and solve Exercises 5.7–5.10.",
+          steps: [
+            {
+              time: "45'",
+              gv: "Giảng Tứ phân vị và Mốt, hướng dẫn HĐ4–HĐ5, Ví dụ 3–4, Vận dụng so sánh lớp A & B và chữa Bài 5.7–5.10.",
+              gvEn: "Teach quartiles and mode; guide Activities 4–5, Examples 3–4, Class A vs. B application, and Exercises 5.7–5.10.",
+              hs: "Thực hành tìm tứ phân vị, mốt, so sánh hai lớp và chữa bài tập trên bảng.",
+              hsEn: "Practice finding quartiles and mode, compare the two classes, and present exercises."
+            }
+          ]
+        }
+      ],
+      vocab: [
+        { term: "mean", ipa: "/miːn/", pos: "n.", meaning: "số trung bình", example: "The mean score of Class B is 6.28." },
+        { term: "median", ipa: "/ˈmiːdiən/", pos: "n.", meaning: "trung vị", example: "The median is the middle value of the ordered data." },
+        { term: "mode", ipa: "/məʊd/", pos: "n.", meaning: "mốt", example: "Shoe size 39 has the highest frequency, so the mode is 39." },
+        { term: "quartile", ipa: "/ˈkwɔːtaɪl/", pos: "n.", meaning: "tứ phân vị", example: "Quartiles Q1, Q2, and Q3 divide ordered data into four parts." },
+        { term: "outlier", ipa: "/ˈaʊtlaɪər/", pos: "n.", meaning: "giá trị bất thường", example: "The value 112 is an outlier that pulls the mean upward." },
+        { term: "frequency", ipa: "/ˈfriːkwənsi/", pos: "n.", meaning: "tần số", example: "The mode is the value with the greatest frequency." }
+      ],
+      questions: [
+        {
+          id: "q13-1",
+          vi: "Mẫu số liệu gồm $5$ học sinh đi học mất (phút): $15, 10, 25, 12, 18$. Trung vị $M_e$ là:",
+          en: "Commute times (in minutes) of 5 students are $15, 10, 25, 12, 18$. What is the median $M_e$?",
+          optionsVi: ["$M_e = 25$", "$M_e = 15$", "$M_e = 12$", "$M_e = 16$"],
+          optionsEn: ["$M_e = 25$", "$M_e = 15$", "$M_e = 12$", "$M_e = 16$"],
+          answer: 1,
+          explanationVi: "Sắp xếp tăng dần: $10, 12, 15, 18, 25$. Số ở vị trí thứ $3$ là $M_e = 15$.",
+          explanationEn: "Sorted: $10, 12, 15, 18, 25$. The 3rd value is the median $M_e = 15$."
+        },
+        {
+          id: "q13-2",
+          vi: "Trong mẫu số liệu thống kê, giá trị có tần số xuất hiện lớn nhất được gọi là gì?",
+          en: "In a data set, a value with the greatest frequency is called the:",
+          optionsVi: ["Số trung vị", "Tứ phân vị", "Mốt", "Số trung bình"],
+          optionsEn: ["Median", "Quartile", "Mode", "Mean"],
+          answer: 2,
+          explanationVi: "Mốt của mẫu số liệu là giá trị xuất hiện với tần số lớn nhất.",
+          explanationEn: "The mode is a value with the greatest frequency."
+        },
+        {
+          id: "q13-3",
+          vi: "Mẫu số liệu đã sắp xếp không giảm gồm $8$ số: $0, 1, 1, 2, 2, 3, 4, 4$. Tứ phân vị thứ ba $Q_3$ là:",
+          en: "Sorted data of 8 values: $0, 1, 1, 2, 2, 3, 4, 4$. What is the third quartile $Q_3$?",
+          optionsVi: ["$Q_3 = 2$", "$Q_3 = 3,5$", "$Q_3 = 3$", "$Q_3 = 4$"],
+          optionsEn: ["$Q_3 = 2$", "$Q_3 = 3.5$", "$Q_3 = 3$", "$Q_3 = 4$"],
+          answer: 1,
+          explanationVi: "Nửa bên phải là $2, 3, 4, 4 \Rightarrow Q_3 = \frac{3 + 4}{2} = 3,5$.",
+          explanationEn: "The upper half is $2, 3, 4, 4 \Rightarrow Q_3 = \frac{3 + 4}{2} = 3.5$."
+        },
+        {
+          id: "q13-4",
+          vi: "Khi mẫu số liệu có một giá trị bất thường rất lớn (như lương giám đốc $20$ triệu bên cạnh $5$ nhân viên lương $4$ triệu), số đặc trưng nào phản ánh xu thế trung tâm tốt hơn?",
+          en: "When a data set has a very large outlier (e.g., $20$ vs. five $4$s), which measure better represents the center?",
+          optionsVi: ["Trung vị ($M_e$)", "Số trung bình ($\overline{x}$)", "Cả hai như nhau", "Không dùng được số nào"],
+          optionsEn: ["Median ($M_e$)", "Mean ($\overline{x}$)", "Both equally", "Neither"],
+          answer: 0,
+          explanationVi: "Trung vị không bị kéo lệch bởi giá trị bất thường lớn như số trung bình.",
+          explanationEn: "The median is not pulled upward by a large outlier the way the mean is."
+        }
+      ]
+    }
+  ],
+  sentencePatterns: [
+    { en: "The exact value lies in the interval from ... to ...", vi: "Số đúng nằm trong đoạn từ ... đến ..." },
+    { en: "The relative error is at most ... percent.", vi: "Sai số tương đối không vượt quá ... phần trăm." },
+    { en: "First, we arrange the data in non-decreasing order.", vi: "Đầu tiên, ta sắp xếp mẫu số liệu theo thứ tự không giảm." },
+    { en: "The median is more suitable because of the outlier.", vi: "Trung vị phù hợp hơn vì mẫu số liệu có giá trị bất thường." },
+    { en: "The value with the highest frequency is the mode.", vi: "Giá trị có tần số lớn nhất là mốt." }
+  ]
+};
+
+const SLIDES_BY_LESSON = {
+  "bai-12": [
+    {
+      tag: "BÀI 12 · CHƯƠNG V · LESSON 12",
+      title: "SỐ GẦN ĐÚNG VÀ SAI SỐ",
+      subtitle: "Approximate Values and Errors · Toán 10 (Kết nối tri thức)",
+      body: `<div class="space-y-2.5 text-sm md:text-base">
+        <p class="font-bold text-blue-950">Mục tiêu chính / Key Goals:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Nhận biết số đúng $\\overline{a}$, số gần đúng $a$, sai số tuyệt đối $\\Delta_a = |\\overline{a} - a|$ và độ chính xác $d$.</li>
+          <li>Viết và đọc khoảng sai số $\\overline{a} = a \\pm d \\Leftrightarrow a - d \\le \\overline{a} \\le a + d$.</li>
+          <li>Tính sai số tương đối $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$ và quy tròn số gần đúng.</li>
+        </ul>
+      </div>`,
+      speakEn: "Lesson 12: Approximate Values and Errors. We study exact values, approximate values, absolute error, accuracy bounds, relative error, and rounding.",
+      solution: ""
+    },
+    {
+      tag: "MỞ ĐẦU · WARM-UP",
+      title: "Chiều cao đỉnh Everest & Nhu cầu dùng số gần đúng",
+      subtitle: "Mount Everest Height & Why Approximate Values Matter",
+      body: `<div class="space-y-2.5 text-sm md:text-base">
+        <p>Các số đo công bố chiều cao đỉnh Everest: $8845\\text{ m}; 8848,13\\text{ m}; 8844,43\\text{ m}; 8850\\text{ m}$... đều là <strong>số gần đúng</strong>.</p>
+        <p class="text-blue-900 italic">Reported heights of Mount Everest ($8845\\text{ m}, 8848.13\\text{ m}, 8844.43\\text{ m}, 8850\\text{ m}$...) are approximate values because exact measurements depend on instruments, methods, and conventions.</p>
+      </div>`,
+      speakEn: "Different heights reported for Mount Everest are approximate values. Among 8845, 8848.13, 8844.43, and 8850 meters, 8848.13 meters is closest to 8848.86 meters.",
+      solution: "Trong các số đã nêu, $8848,13\\text{ m}$ là số gần nhất với mức công bố $8848,86\\text{ m}$."
+    },
+    {
+      tag: "MỤC 1 · SỐ GẦN ĐÚNG",
+      title: "Khái niệm số đúng & số gần đúng",
+      subtitle: "Exact Value vs. Approximate Value",
+      body: `<div class="space-y-2.5 text-sm md:text-base">
+        <p>Khi không biết hoặc khó viết gọn số đúng $\\overline{a}$, ta dùng số gần đúng $a$ xấp xỉ $\\overline{a}$.</p>
+        <p class="bg-white/90 border border-sky-200 rounded-xl p-3"><strong>Ví dụ 1:</strong> Đường chéo hình vuông cạnh $1$ có độ dài đúng là $\\sqrt{2}$; số $1,41$ là số gần đúng của $\\sqrt{2}$.</p>
+        <p class="bg-amber-50 border border-amber-200 rounded-xl p-3"><strong>Luyện tập 1:</strong> Chu vi đường tròn bán kính $1\\text{ cm}$ là $2\\pi\\text{ cm}$. Lấy $\\pi \\approx 3,14$ ta được giá trị gần đúng là $6,28\\text{ cm}$.</p>
+      </div>`,
+      speakEn: "The diagonal of a unit square is the square root of two, while 1.41 is an approximate value. For a circle of radius 1 cm, using pi approximately 3.14 gives circumference 6.28 cm.",
+      solution: "Số đúng: $\\sqrt{2}$ và $2\\pi\\text{ (cm)}$. Số gần đúng: $1,41$ và $6,28\\text{ (cm)}$ (với $\\pi \\approx 3,14$)."
+    },
+    {
+      tag: "MỤC 2A · SAI SỐ TUYỆT ĐỐI",
+      title: "Sai số tuyệt đối & Độ chính xác $d$",
+      subtitle: "Absolute Error and Accuracy Bound",
+      body: `<div class="space-y-2.5 text-sm md:text-base">
+        <p>• Sai số tuyệt đối: $\\Delta_a = |\\overline{a} - a|$.</p>
+        <p>• Nếu $\\Delta_a \\le d$ thì $a - d \\le \\overline{a} \\le a + d$, viết gọn $\\overline{a} = a \\pm d$ ($d$ gọi là <strong>độ chính xác</strong>).</p>
+        <p class="bg-white/90 border border-sky-200 rounded-xl p-3"><strong>Ví dụ 2:</strong> Bao gạo ghi $5 \\pm 0,2\\text{ kg} \Rightarrow$ độ chính xác $d = 0,2\\text{ kg}$, khối lượng thực $\\overline{a} \\in [4,8; 5,2]\\text{ kg}$.</p>
+      </div>`,
+      speakEn: "The absolute error is the absolute difference between the exact value and the approximate value. If it is at most d, the exact value lies between a minus d and a plus d.",
+      solution: "Với $5 \\pm 0,2\\text{ kg}$: số gần đúng $a = 5$, độ chính xác $d = 0,2$, khoảng giá trị đúng $[4,8; 5,2]\\text{ kg}$."
+    },
+    {
+      tag: "MỤC 2B · SAI SỐ TƯƠNG ĐỐI",
+      title: "Sai số tương đối $\\delta_a$",
+      subtitle: "Relative Error",
+      body: `<div class="space-y-2.5 text-sm md:text-base">
+        <p>• Sai số tương đối: $\\delta_a = \\frac{\\Delta_a}{|a|}$. Nếu $\\overline{a} = a \\pm d$ ($a \\ne 0$) thì $\\delta_a \\le \\frac{d}{|a|}$.</p>
+        <p class="bg-white/90 border border-sky-200 rounded-xl p-3"><strong>Ví dụ 3:</strong> Dân số $3\\,574\\,625 \\pm 50\\,000 \Rightarrow \delta_a \le \frac{50\\,000}{3\\,574\\,625} \approx 1,4\\%$.</p>
+      </div>`,
+      speakEn: "The relative error is the ratio of absolute error to the magnitude of the approximate value, bounded by d over the absolute value of a.",
+      solution: "Đánh giá sai số tương đối bằng tỉ số $\\frac{d}{|a|}$; $\\frac{d}{|a|}$ càng nhỏ thì chất lượng phép đo/tính toán càng cao."
+    },
+    {
+      tag: "MỤC 3 · QUY TRÒN SỐ GẦN ĐÚNG",
+      title: "Quy tắc quy tròn số gần đúng",
+      subtitle: "Rounding Rules for Approximate Values",
+      body: `<div class="space-y-2.5 text-sm md:text-base">
+        <p>• Nếu không nói rõ hàng làm tròn, cho số gần đúng $a$ với độ chính xác $d$, ta quy tròn đến <strong>hàng thấp nhất mà $d$ nhỏ hơn $1$ đơn vị của hàng đó</strong>.</p>
+        <p>• <strong>Luyện tập 4:</strong> a) $11\\,251\\,900 \pm 300 \to 11\\,252\\,000$; b) $18,2857 \pm 0,012 \to 18,3$.</p>
+      </div>`,
+      speakEn: "When rounding an approximate value with accuracy d without a specified place, round to the lowest place whose unit is greater than d.",
+      solution: "a) $d = 300 < 1000 \Rightarrow$ làm tròn đến hàng nghìn: $11\\,252\\,000$. b) $d = 0,012 < 0,1 \Rightarrow$ làm tròn đến hàng phần mười: $18,3$."
+    }
+  ],
+  "bai-13": [
+    {
+      tag: "BÀI 13 · CHƯƠNG V · LESSON 13",
+      title: "CÁC SỐ ĐẶC TRƯNG ĐO XU THẾ TRUNG TÂM",
+      subtitle: "Measures of Central Tendency · Toán 10 (Kết nối tri thức)",
+      body: `<div class="space-y-2.5 text-sm md:text-base">
+        <p class="font-bold text-blue-950">Nội dung trọng tâm / Core Topics:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>1. Số trung bình ($\overline{x}$) &amp; Trung vị ($M_e$).</strong></li>
+          <li><strong>2. Tứ phân vị ($Q_1, Q_2, Q_3$).</strong></li>
+          <li><strong>3. Mốt ($M_o$) &amp; So sánh, rút ra kết luận thực tiễn.</strong></li>
+        </ul>
+      </div>`,
+      speakEn: "Lesson 13: Measures of Central Tendency. We study the mean, median, quartiles, and mode of ungrouped data sets.",
+      solution: ""
+    },
+    {
+      tag: "MỞ ĐẦU · WARM-UP",
+      title: "So sánh kết quả khảo sát Tiếng Anh của Lớp A và Lớp B",
+      subtitle: "Comparing Survey Scores of Class A and Class B",
+      body: `<div class="space-y-2.5 text-sm md:text-base">
+        <p>Hai phương pháp học tiếng Anh áp dụng cho hai lớp A và B ($n = 25$ mỗi lớp). Để đánh giá, ta tính các số đặc trưng đo xu thế trung tâm.</p>
+        <p class="bg-white/90 border border-sky-200 rounded-xl p-3">Điểm trung bình: $\\overline{x}_A = 5,92$; $\\overline{x}_B = 6,28$. Cả hai lớp đều có trung vị $M_e = 6$ và mốt $M_o = 7$.</p>
+      </div>`,
+      speakEn: "Class A has a mean score of 5.92 and Class B has a mean score of 6.28, while both classes have a median of 6 and a mode of 7.",
+      solution: "Theo điểm trung bình ($6,28 > 5,92$), lớp B cao hơn; theo trung vị ($6$) và mốt ($7$), hai lớp ngang nhau."
+    },
+    {
+      tag: "MỤC 1A · SỐ TRUNG BÌNH",
+      title: "Số trung bình (số trung bình cộng)",
+      subtitle: "The Mean of a Data Set",
+      body: `<div class="space-y-2.5 text-sm md:text-base">
+        <p>• Mẫu $x_1, x_2, \dots, x_n$: $\overline{x} = \frac{x_1 + x_2 + \dots + x_n}{n}$.</p>
+        <p>• Bảng tần số (giá trị $x_k$ có tần số $m_k$, $n = m_1 + \dots + m_k$): $\overline{x} = \frac{m_1x_1 + m_2x_2 + \dots + m_kx_k}{n}$.</p>
+        <p class="bg-amber-50 border border-amber-200 rounded-xl p-3"><strong>Ví dụ 1:</strong> Trung bình mỗi bạn đọc $\frac{3\cdot 1 + 5\cdot 2 + 15\cdot 3 + 10\cdot 4 + 7\cdot 5}{40} = \frac{133}{40} = 3,325$ cuốn sách.</p>
+      </div>`,
+      speakEn: "The mean is the sum of all data values divided by the sample size n, or the weighted sum divided by total frequency for a frequency table.",
+      solution: "Trong Ví dụ 1, tổng số HS là $n = 40$, số sách đọc trung bình là $3,325$ cuốn."
+    },
+    {
+      tag: "MỤC 1B · TRUNG VỊ",
+      title: "Trung vị & Giá trị bất thường",
+      subtitle: "The Median and Outliers",
+      body: `<div class="space-y-2.5 text-sm md:text-base">
+        <p>• Bước 1: Sắp xếp mẫu số liệu theo thứ tự <strong>không giảm</strong>.</p>
+        <p>• Bước 2: $n$ lẻ $\Rightarrow$ số chính giữa là trung vị; $n$ chẵn $\Rightarrow$ trung bình cộng hai số chính giữa là trung vị.</p>
+        <p class="bg-white/90 border border-sky-200 rounded-xl p-3"><strong>HĐ3 &amp; Luyện tập 2:</strong> Lương $4,4,4,4,4,20$ (triệu) có trung vị $4$ (bền vững trước giá trị bất thường $20$); chiều dài $7$ cá voi có trung vị $52$ (phù hợp hơn trung bình $\approx 57,14$ do $112$ là giá trị bất thường).</p>
+      </div>`,
+      speakEn: "To find the median, arrange the data in non-decreasing order first. The median is less affected by outliers than the mean.",
+      solution: "Lương: trung vị $4$ triệu đồng. Cá voi ($31;48;51;52;53;53;112$): trung vị $52$ feet."
+    },
+    {
+      tag: "MỤC 2 · TỨ PHÂN VỊ",
+      title: "Các tứ phân vị $Q_1, Q_2, Q_3$",
+      subtitle: "Quartiles Dividing Ordered Data into Four Quarters",
+      body: `<div class="space-y-2.5 text-sm md:text-base">
+        <p>• Sắp xếp mẫu số liệu theo thứ tự không giảm: $Q_2$ là trung vị.</p>
+        <p>• $Q_1$ là trung vị nửa trái (không gồm $Q_2$ nếu $n$ lẻ); $Q_3$ là trung vị nửa phải (không gồm $Q_2$ nếu $n$ lẻ).</p>
+        <p class="bg-amber-50 border border-amber-200 rounded-xl p-3"><strong>Ví dụ 3 ($n = 20$):</strong> Sắp xếp tăng dần $\Rightarrow Q_2 = 180$; $Q_1 = 135$; $Q_3 = 205$.</p>
+      </div>`,
+      speakEn: "Quartiles Q1, Q2, and Q3 divide an ordered data set into four parts, each containing about 25 percent of the data.",
+      solution: "Với $n = 20$ ở Ví dụ 3: $Q_1 = 135$, $Q_2 = 180$, $Q_3 = 205$."
+    },
+    {
+      tag: "MỤC 3 · MỐT",
+      title: "Mốt của mẫu số liệu",
+      subtitle: "The Mode of a Data Set",
+      body: `<div class="space-y-2.5 text-sm md:text-base">
+        <p>• <strong>Mốt</strong> là giá trị xuất hiện với <strong>tần số lớn nhất</strong> (một mẫu số liệu có thể có nhiều mốt hoặc không có mốt).</p>
+        <p class="bg-white/90 border border-sky-200 rounded-xl p-3"><strong>HĐ5:</strong> Cỡ giày bán được nhiều nhất là $39 \Rightarrow$ cửa hàng nên nhập cỡ $39$ nhiều nhất.</p>
+      </div>`,
+      speakEn: "The mode is the value that appears most frequently in the data set. A data set can have more than one mode or no mode.",
+      solution: "Mốt $M_o = 39$ (xuất hiện $9/15$ lần), giúp cửa hàng ưu tiên nhập cỡ giày $39$."
+    }
+  ]
+};
+
+let appState = JSON.parse(localStorage.getItem("math10_chap5_app_v1")) || DEFAULT_CHAP5_DATA;
+let currentLessonId = "bai-12";
+let uiLang = "vi";
+let planDisplayMode = "bilingual";
+let isEditMode = false;
+let currentMainTab = "lesson";
+let currentEnglishSub = "lesson_vocab";
+let currentSlideIdx = 0;
+let showSlideSolution = false;
+let slideSubMode = "deck";
+let gameIdx = 0;
+let gameScore = 0;
+
+function getLesson() {
+  return appState.lessons.find(l => l.id === currentLessonId) || appState.lessons[0];
+}
+
+function saveAllChanges() {
+  localStorage.setItem("math10_chap5_app_v1", JSON.stringify(appState));
+  renderMath();
+  showToast("Đã lưu thay đổi!");
+}
+
+function resetDefaultData() {
+  localStorage.removeItem("math10_chap5_app_v1");
+  appState = JSON.parse(JSON.stringify(DEFAULT_CHAP5_DATA));
+  renderCurrentLesson();
+  showToast("Đã khôi phục dữ liệu gốc Bài 12 & 13!");
+}
+
+function showToast(msg) {
+  const t = document.createElement("div");
+  t.className = "fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-lg z-50 border border-amber-400";
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2400);
+}
+
+function renderMath() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function speakText(txt) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const clean = String(txt || "").replace(/<[^>]+>/g, " ").replace(/\$/g, "").replace(/\s+/g, " ").trim();
+  if (!clean) return;
+  const utter = new SpeechSynthesisUtterance(clean);
+  const acc = document.getElementById("tts-accent")?.value || "en-US";
+  utter.lang = acc;
+  utter.rate = 0.95;
+  window.speechSynthesis.speak(utter);
+}
+
+function stopSpeech() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+function setUILang(lang) {
+  uiLang = lang;
+  document.getElementById("btn-lang-vi").className = lang === "vi"
+    ? "px-3 py-1 rounded-full bg-amber-400 text-slate-950 transition"
+    : "px-3 py-1 rounded-full text-slate-200 hover:text-white transition";
+  document.getElementById("btn-lang-en").className = lang === "en"
+    ? "px-3 py-1 rounded-full bg-amber-400 text-slate-950 transition"
+    : "px-3 py-1 rounded-full text-slate-200 hover:text-white transition";
+
+  const modeSel = document.getElementById("lesson-plan-lang-mode");
+  if (modeSel) {
+    modeSel.value = lang === "en" ? "en" : "bilingual";
+    planDisplayMode = modeSel.value;
+  }
+
+  const i18nMap = {
+    tab_lesson: lang === "vi" ? "Giáo án & Lý thuyết" : "Lesson & Notes",
+    tab_worksheet: lang === "vi" ? "Phiếu bài tập" : "Worksheet",
+    tab_slides: lang === "vi" ? "Trình chiếu & Trò chơi" : "Slides & Game",
+    tab_video: lang === "vi" ? "Video tình huống" : "Situation Video",
+    tab_english: lang === "vi" ? "Tiếng Anh Toán" : "Maths English",
+    tab_figures: lang === "vi" ? "Thư viện & Lab tương tác" : "Interactive Lab",
+    tab_assignment: lang === "vi" ? "Giao bài tập" : "Assignment",
+    periods_lbl: lang === "vi" ? "Số tiết" : "Periods",
+    dig_comp_lbl: lang === "vi" ? "Tích hợp năng lực số" : "Digital Competence",
+    print_pdf: lang === "vi" ? "In / Lưu PDF" : "Print / PDF",
+    present_now: lang === "vi" ? "Trình chiếu ngay" : "Present Now"
+  };
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (i18nMap[k]) el.textContent = i18nMap[k];
+  });
+
+  renderSidebar();
+  renderCurrentLesson();
+}
+
+function setPlanDisplayMode(mode) {
+  planDisplayMode = mode;
+  renderLessonPlanBody(getLesson());
+  renderMath();
+}
+
+function renderSidebar() {
+  const q = (document.getElementById("search-lesson")?.value || "").toLowerCase().trim();
+  const tree = document.getElementById("sidebar-tree");
+  const filtered = appState.lessons.filter(l =>
+    l.titleVi.toLowerCase().includes(q) || l.titleEn.toLowerCase().includes(q)
+  );
+  tree.innerHTML = filtered.map(item => {
+    const active = item.id === currentLessonId;
+    const label = uiLang === "vi" ? item.titleVi : item.titleEn;
+    return `
+      <button onclick="selectLesson('${item.id}')"
+        class="w-full text-left px-3 py-2.5 rounded-lg text-xs flex items-center justify-between gap-2 transition ${active ? 'lesson-item-active' : 'text-slate-700 hover:bg-slate-50'}">
+        <span class="flex items-start gap-1.5">
+          <span class="text-amber-500 font-bold">&#9889;</span>
+          <span class="font-bold leading-snug">${label}</span>
+        </span>
+        <span class="bg-slate-100 border border-slate-200 text-slate-800 font-extrabold px-2 py-0.5 rounded text-[11px] shrink-0">${item.periods}t</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function selectLesson(id) {
+  currentLessonId = id;
+  currentSlideIdx = 0;
+  showSlideSolution = false;
+  gameIdx = 0;
+  gameScore = 0;
+  renderSidebar();
+  renderCurrentLesson();
+}
+
+function switchMainTab(tab) {
+  currentMainTab = tab;
+  ["lesson", "worksheet", "slides", "video", "english", "figures", "assignment"].forEach(t => {
+    document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== tab);
+    document.getElementById(`tab-${t}`).className = t === tab
+      ? "tab-active py-2.5 px-2 whitespace-nowrap flex items-center gap-1.5"
+      : "py-2.5 px-2 whitespace-nowrap hover:text-blue-900 flex items-center gap-1.5";
+  });
+  if (tab === "assignment") renderAssignmentTab();
+  if (tab === "figures") { updateLab12(); updateLab13(); }
+  renderMath();
+}
+
+function toggleDigitalCompBox(show) {
+  document.getElementById("digital-comp-box").style.display = show ? "block" : "none";
+}
+
+function updateLessonField(field, val) {
+  const l = getLesson();
+  l[field] = val;
+  localStorage.setItem("math10_chap5_app_v1", JSON.stringify(appState));
+}
+
+function toggleEditMode() {
+  isEditMode = !isEditMode;
+  document.getElementById("edit-mode-banner").classList.toggle("hidden", !isEditMode);
+  document.getElementById("lesson-plan-body").classList.toggle("editable-active", isEditMode);
+  renderLessonPlanBody(getLesson());
+  if (!isEditMode) renderMath();
+}
+
+function renderCurrentLesson() {
+  const lesson = getLesson();
+  document.getElementById("lesson-breadcrumb").textContent = `${uiLang === "vi" ? "Lớp 10" : "Grade 10"} · ${uiLang === "vi" ? lesson.chapterVi : lesson.chapterEn}`;
+  document.getElementById("lesson-heading").textContent = uiLang === "vi" ? lesson.titleVi : lesson.titleEn;
+  document.getElementById("lesson-periods").textContent = lesson.periods;
+  document.getElementById("digital-comp-text").value = lesson.digitalIntegration || "";
+
+  document.getElementById("competency-pills").innerHTML = COMPETENCY_CODES.map(c => {
+    const sel = (lesson.selectedCompetencies || []).includes(c.code);
+    return `<button onclick="toggleComp('${c.code}')" class="px-2.5 py-1 rounded-full transition ${sel ? 'comp-pill-selected' : 'comp-pill'}"><strong>${c.code}</strong> &middot; ${c.label}</button>`;
+  }).join("");
+
+  renderLessonPlanBody(lesson);
+  renderWorksheet(lesson);
+  renderSlideStage();
+  renderGameArena();
+  renderVideoTab(lesson);
+  renderEnglishSection(lesson);
+  updateLab12();
+  updateLab13();
+  renderMath();
+}
+
+function toggleComp(code) {
+  const l = getLesson();
+  const i = l.selectedCompetencies.indexOf(code);
+  if (i >= 0) l.selectedCompetencies.splice(i, 1);
+  else l.selectedCompetencies.push(code);
+  renderCurrentLesson();
+}
+
+function renderLessonPlanBody(lesson) {
+  const editAttr = isEditMode ? 'contenteditable="true"' : 'contenteditable="false"';
+  const showVi = planDisplayMode === "bilingual" || planDisplayMode === "vi";
+  const showEn = planDisplayMode === "bilingual" || planDisplayMode === "en";
+
+  let html = `
+    <div class="border-b-2 border-blue-900 pb-3 flex flex-wrap justify-between items-start gap-3">
+      <div>
+        ${showVi ? `<h2 ${editAttr} class="text-xl font-extrabold text-slate-900">${lesson.titleVi}</h2>` : ""}
+        ${showEn ? `<p ${editAttr} class="${showVi ? 'text-sm font-bold text-blue-800 italic' : 'text-xl font-extrabold text-slate-900'}">${lesson.titleEn}</p>` : ""}
+      </div>
+      <span class="text-xs bg-blue-50 border border-blue-200 text-blue-900 font-extrabold px-3 py-1.5 rounded-lg">
+        (${lesson.periods} ${planDisplayMode === "en" ? "periods" : "tiết"})
+      </span>
+    </div>
+
+    <div class="space-y-3">
+      <h3 class="text-sm font-extrabold uppercase text-blue-950 bg-blue-50 px-3 py-1.5 rounded-lg border-l-4 border-blue-700">
+        ${planDisplayMode === "en" ? "I. LEARNING OBJECTIVES" : "I. MỤC TIÊU / LEARNING OBJECTIVES"}
+      </h3>
+      <div class="grid grid-cols-1 ${showVi && showEn ? 'md:grid-cols-2' : ''} gap-3 text-sm">
+        ${showVi ? `
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
+          <div class="font-bold text-slate-900">1. Kiến thức</div>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700">
+            ${lesson.knowledgeVi.map(k => `<li ${editAttr}>${k}</li>`).join("")}
+          </ul>
+          <div class="font-bold text-slate-900 pt-2">2. Năng lực &amp; 3. Phẩm chất</div>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700 text-xs md:text-sm">
+            ${lesson.competenciesMathVi.map(c => `<li ${editAttr}>${c}</li>`).join("")}
+            ${lesson.qualitiesVi.map(q => `<li ${editAttr}>${q}</li>`).join("")}
+          </ul>
+        </div>` : ""}
+        ${showEn ? `
+        <div class="bg-blue-50/40 p-3.5 rounded-xl border border-blue-100 space-y-1">
+          <div class="font-bold text-blue-900 flex items-center justify-between">
+            <span>1. Knowledge</span>
+            <button onclick="speakText(\`${lesson.knowledgeEn.join('. ').replace(/\$/g, '')}\`)" class="text-blue-600 hover:text-blue-800 text-xs font-bold no-print">&#128266; Listen</button>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700">
+            ${lesson.knowledgeEn.map(k => `<li ${editAttr}>${k}</li>`).join("")}
+          </ul>
+          <div class="font-bold text-blue-900 pt-2">2. Competencies &amp; 3. Qualities</div>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700 text-xs md:text-sm">
+            ${lesson.competenciesMathEn.map(c => `<li ${editAttr}>${c}</li>`).join("")}
+            ${lesson.qualitiesEn.map(q => `<li ${editAttr}>${q}</li>`).join("")}
+          </ul>
+        </div>` : ""}
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      <h3 class="text-sm font-extrabold uppercase text-blue-950 bg-blue-50 px-3 py-1.5 rounded-lg border-l-4 border-blue-700">
+        ${planDisplayMode === "en" ? "II. TEACHING PROCEDURE" : "II. TIẾN TRÌNH DẠY HỌC / TEACHING PROCEDURE"}
+      </h3>
+  `;
+
+  lesson.activities.forEach(act => {
+    html += `
+      <div class="border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
+        <div class="navy-header text-white px-4 py-2.5 font-bold text-sm flex flex-wrap justify-between items-center gap-2">
+          ${showVi ? `<span ${editAttr}>${act.headerVi}</span>` : ""}
+          ${showEn ? `<span ${editAttr} class="${showVi ? 'text-xs text-amber-300 font-semibold' : 'text-sm text-amber-300 font-bold'}">${act.headerEn}</span>` : ""}
+        </div>
+        <div class="p-4 space-y-2.5 text-sm">
+          <div class="font-bold text-amber-800">
+            ${showVi ? `<span ${editAttr}>${act.subTitleVi}</span>` : ""}
+            ${showEn ? `<span ${editAttr} class="${showVi ? 'text-xs font-normal text-slate-500 ml-1' : ''}">${showVi ? `(${act.subTitleEn})` : act.subTitleEn}</span>` : ""}
+          </div>
+          <div>
+            <strong>${planDisplayMode === "en" ? "a) Objective:" : "a) Mục tiêu:"}</strong>
+            ${showVi ? `<span ${editAttr}>${act.goalVi}</span>` : ""}
+            ${showEn ? `<p ${editAttr} class="${showVi ? 'text-xs text-blue-800 italic' : 'inline'}">${act.goalEn}</p>` : ""}
+          </div>
+          <div class="space-y-1.5">
+            <strong>${planDisplayMode === "en" ? "b) Content:" : "b) Nội dung:"}</strong>
+            ${showVi ? `<div ${editAttr} class="border border-blue-200 bg-blue-50/30 rounded-xl p-3 text-slate-800 leading-relaxed">${act.contentVi}</div>` : ""}
+            ${showEn ? `<div ${editAttr} class="border border-indigo-200 bg-indigo-50/30 rounded-xl p-3 text-slate-800 leading-relaxed">${act.contentEn}</div>` : ""}
+          </div>
+          <div class="bg-amber-50/70 border-l-4 border-amber-400 p-2.5 text-slate-800">
+            <strong class="text-amber-900">${planDisplayMode === "en" ? "Guiding Question:" : "Câu hỏi gợi mở:"}</strong>
+            ${showVi ? `<span ${editAttr} class="italic">${act.thinkQuestionVi}</span>` : ""}
+            ${showEn ? `<p ${editAttr} class="${showVi ? 'text-xs text-amber-950 italic mt-0.5' : 'italic inline'}">${act.thinkQuestionEn}</p>` : ""}
+          </div>
+          <div class="border-l-4 border-rose-700 bg-rose-50/40 p-2.5 rounded-r-lg flex items-center justify-between gap-2">
+            <p ${editAttr} class="text-slate-900 font-medium text-xs md:text-sm">${act.englishStatement}</p>
+            <button onclick="speakText(\`${act.englishStatement.replace(/\$/g, '')}\`)" class="shrink-0 bg-white border border-slate-300 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-lg no-print">&#128266; Listen</button>
+          </div>
+          <div>
+            <strong>${planDisplayMode === "en" ? "c) Expected Output:" : "c) Sản phẩm:"}</strong>
+            ${showVi ? `<div ${editAttr} class="text-slate-800">${act.productVi}</div>` : ""}
+            ${showEn ? `<div ${editAttr} class="${showVi ? 'text-xs text-blue-800 italic' : 'text-slate-800'}">${act.productEn}</div>` : ""}
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  html += `
+      <div class="bg-slate-50 border border-slate-300 rounded-xl p-4 space-y-1 text-sm">
+        <div class="font-extrabold text-blue-950 uppercase">${planDisplayMode === "en" ? "* HOMEWORK" : "* HƯỚNG DẪN VỀ NHÀ"}</div>
+        ${showVi ? `<div ${editAttr} class="text-slate-800">${lesson.homeworkVi}</div>` : ""}
+        ${showEn ? `<div ${editAttr} class="${showVi ? 'text-xs text-blue-800 italic' : 'text-slate-800'}">${lesson.homeworkEn}</div>` : ""}
+      </div>
+    </div>
+  `;
+  document.getElementById("lesson-plan-body").innerHTML = html;
+}
+
+function renderWorksheet(lesson) {
+  const container = document.getElementById("quiz-container");
+  document.getElementById("quiz-score-banner").textContent = "";
+  container.innerHTML = lesson.questions.map((q, idx) => `
+    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60 space-y-2">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="inline-block bg-blue-900 text-white text-xs font-bold px-2 py-0.5 rounded mr-1.5">Câu ${idx + 1}</span>
+          <span class="font-bold text-sm text-slate-900">${q.vi}</span>
+          <p class="text-xs text-blue-800 italic mt-0.5">${q.en}</p>
+        </div>
+        <button onclick="speakText(\`${q.en.replace(/\$/g, '')}\`)" class="text-xs bg-white border border-slate-300 px-2 py-1 rounded text-blue-700 font-bold shrink-0">&#128266; EN</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1">
+        ${q.optionsVi.map((optVi, oIdx) => `
+          <label class="flex items-start gap-2 bg-white border border-slate-200 hover:border-blue-400 rounded-lg px-3 py-2 cursor-pointer text-xs md:text-sm">
+            <input type="radio" name="ws-q-${idx}" value="${oIdx}" class="accent-blue-700 mt-1" />
+            <div>
+              <div><strong class="text-blue-900">${String.fromCharCode(65 + oIdx)}.</strong> ${optVi}</div>
+              <div class="text-xs text-blue-700 italic">${q.optionsEn[oIdx] || ""}</div>
+            </div>
+          </label>
+        `).join("")}
+      </div>
+      <div id="ws-fb-${idx}" class="hidden text-xs p-2.5 rounded-lg font-medium"></div>
+    </div>
+  `).join("");
+}
+
+function gradeQuiz() {
+  const lesson = getLesson();
+  let correct = 0;
+  lesson.questions.forEach((q, idx) => {
+    const sel = document.querySelector(`input[name="ws-q-${idx}"]:checked`);
+    const fb = document.getElementById(`ws-fb-${idx}`);
+    fb.classList.remove("hidden");
+    if (sel && Number(sel.value) === q.answer) {
+      correct++;
+      fb.className = "text-xs p-2.5 rounded-lg font-medium bg-emerald-50 border border-emerald-300 text-emerald-900";
+      fb.innerHTML = `&#10004; <strong>Chính xác / Correct!</strong> ${q.explanationVi} <span class="italic">(${q.explanationEn})</span>`;
+    } else {
+      fb.className = "text-xs p-2.5 rounded-lg font-medium bg-rose-50 border border-rose-300 text-rose-900";
+      fb.innerHTML = `&#10008; <strong>Chưa đúng / Incorrect.</strong> Đáp án: <strong>${String.fromCharCode(65 + q.answer)}</strong>. ${q.explanationVi}`;
+    }
+  });
+  renderMath();
+  document.getElementById("quiz-score-banner").innerHTML = `Kết quả: <span class="text-emerald-700 text-base">${correct}/${lesson.questions.length}</span> (${((correct / lesson.questions.length) * 10).toFixed(1)} điểm)`;
+}
+
+function openAddQuestionModal() {
+  document.getElementById("modal-question").classList.remove("hidden");
+  document.getElementById("modal-question").classList.add("flex");
+}
+function closeModal(id) {
+  document.getElementById(id).classList.add("hidden");
+  document.getElementById(id).classList.remove("flex");
+}
+function saveNewQuestion() {
+  const vi = document.getElementById("nq-vi").value.trim();
+  const en = document.getElementById("nq-en").value.trim() || vi;
+  const opts = [0, 1, 2, 3].map(i => document.getElementById(`nq-opt${i}`).value.trim() || `Lựa chọn ${i + 1}`);
+  if (!vi) return showToast("Vui lòng nhập câu hỏi tiếng Việt!");
+  getLesson().questions.push({
+    id: "q-" + Date.now(),
+    vi, en, optionsVi: opts, optionsEn: opts,
+    answer: Number(document.getElementById("nq-ans").value),
+    explanationVi: document.getElementById("nq-exp").value.trim() || "Xem lại kiến thức bài học.",
+    explanationEn: document.getElementById("nq-exp").value.trim() || "Review the lesson concept."
+  });
+  saveAllChanges();
+  renderWorksheet(getLesson());
+  closeModal("modal-question");
+}
+
+function setSlideSubMode(m) {
+  slideSubMode = m;
+  document.getElementById("btn-sub-deck").className = m === "deck" ? "px-3.5 py-1.5 rounded-lg text-xs font-bold pill-active" : "px-3.5 py-1.5 rounded-lg text-xs font-bold pill-inactive";
+  document.getElementById("btn-sub-game").className = m === "game" ? "px-3.5 py-1.5 rounded-lg text-xs font-bold pill-active" : "px-3.5 py-1.5 rounded-lg text-xs font-bold pill-inactive";
+  document.getElementById("slide-deck-view").classList.toggle("hidden", m !== "deck");
+  document.getElementById("classroom-game-view").classList.toggle("hidden", m !== "game");
+  if (m === "game") renderGameArena();
+  renderMath();
+}
+
+function renderSlideStage() {
+  const lesson = getLesson();
+  const list = SLIDES_BY_LESSON[lesson.id] || [];
+  document.getElementById("slide-lesson-pill").textContent = uiLang === "vi" ? lesson.titleVi : lesson.titleEn;
+  if (!list.length) return;
+  if (currentSlideIdx >= list.length) currentSlideIdx = 0;
+  const s = list[currentSlideIdx];
+  document.getElementById("slide-counter").textContent = `Slide ${currentSlideIdx + 1} / ${list.length}`;
+  document.getElementById("slide-progress-bar").style.width = `${Math.round(((currentSlideIdx + 1) / list.length) * 100)}%`;
+
+  const solBtn = document.getElementById("btn-toggle-slide-sol");
+  solBtn.classList.toggle("hidden", !s.solution);
+
+  document.getElementById("slide-stage").innerHTML = `
+    <div class="space-y-2">
+      <span class="inline-block bg-blue-900 text-amber-300 text-[11px] font-extrabold px-3 py-0.5 rounded-full">${s.tag}</span>
+      <h3 class="text-xl md:text-2xl font-extrabold text-blue-950">${s.title}</h3>
+      <p class="text-xs md:text-sm font-semibold text-sky-800">${s.subtitle}</p>
+    </div>
+    <div class="mt-2">${s.body}</div>
+    ${showSlideSolution && s.solution ? `<div class="mt-3 bg-emerald-50 border-2 border-emerald-400 text-emerald-950 rounded-xl p-3 text-xs md:text-sm font-semibold">💡 <strong>Đáp án / Answer:</strong> ${s.solution}</div>` : ""}
+  `;
+
+  document.getElementById("slide-jump-pills").innerHTML = list.map((_, i) => `
+    <button onclick="jumpSlide(${i})" class="w-6 h-6 rounded-full text-[11px] font-extrabold ${i === currentSlideIdx ? 'bg-blue-900 text-amber-300' : 'bg-white/80 text-slate-700 border border-sky-200'}">${i + 1}</button>
+  `).join("");
+  renderMath();
+}
+
+function jumpSlide(i) { currentSlideIdx = i; showSlideSolution = false; renderSlideStage(); }
+function prevSlide() { const len = (SLIDES_BY_LESSON[getLesson().id] || []).length; currentSlideIdx = (currentSlideIdx - 1 + len) % len; showSlideSolution = false; renderSlideStage(); }
+function nextSlide() { const len = (SLIDES_BY_LESSON[getLesson().id] || []).length; currentSlideIdx = (currentSlideIdx + 1) % len; showSlideSolution = false; renderSlideStage(); }
+function toggleSlideSolution() { showSlideSolution = !showSlideSolution; renderSlideStage(); }
+function speakCurrentSlide() { const s = (SLIDES_BY_LESSON[getLesson().id] || [])[currentSlideIdx]; if (s) speakText(s.speakEn); }
+function toggleSlideFullscreen() {
+  const el = document.getElementById("slide-deck-view");
+  if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => {});
+  else document.exitFullscreen?.().catch(() => {});
+}
+
+function renderGameArena() {
+  const qs = getLesson().questions;
+  const arena = document.getElementById("game-arena");
+  if (!qs || !qs.length) return;
+  if (gameIdx >= qs.length) {
+    arena.innerHTML = `
+      <div class="text-center py-8 space-y-4">
+        <div class="text-4xl">&#127942;</div>
+        <h3 class="text-xl font-extrabold text-blue-950">Hoàn thành trò chơi / Game Completed!</h3>
+        <p class="text-base font-bold text-emerald-700">Điểm số: ${gameScore} / ${qs.length}</p>
+        <button onclick="restartGame()" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl">Chơi lại / Play Again</button>
+      </div>
+    `;
+    return;
+  }
+  const q = qs[gameIdx];
+  arena.innerHTML = `
+    <div class="space-y-4">
+      <div class="flex items-center justify-between text-xs font-extrabold text-slate-600">
+        <span>Câu ${gameIdx + 1} / ${qs.length}</span>
+        <span class="bg-amber-100 text-amber-900 px-3 py-1 rounded-full">Điểm: ${gameScore}</span>
+      </div>
+      <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-1">
+        <p class="font-extrabold text-base text-blue-950">${q.vi}</p>
+        <p class="text-xs text-blue-800 italic">${q.en}</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+        ${q.optionsVi.map((op, i) => `
+          <button onclick="answerGame(${i})" class="p-3 rounded-xl border border-slate-300 hover:border-blue-600 hover:bg-blue-50 text-left text-xs md:text-sm font-bold transition">
+            <span class="text-blue-900 mr-1.5">${String.fromCharCode(65 + i)}.</span> ${op}
+            <div class="text-[11px] text-blue-700 italic font-normal">${q.optionsEn[i] || ""}</div>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `;
+  renderMath();
+}
+
+function answerGame(i) {
+  if (i === getLesson().questions[gameIdx].answer) {
+    gameScore++;
+    showToast("Chính xác! +1 điểm");
+  } else {
+    showToast("Chưa đúng! Xem lại kiến thức nhé.");
+  }
+  gameIdx++;
+  renderGameArena();
+}
+function restartGame() { gameIdx = 0; gameScore = 0; renderGameArena(); }
+
+function renderVideoTab(lesson) {
+  document.getElementById("video-board-title").textContent = lesson.videoTitleEn || lesson.titleEn;
+  document.getElementById("video-board-subtitle").textContent = lesson.titleVi;
+  document.getElementById("video-dialogue-en").textContent = lesson.videoDialogueEn || "";
+  document.getElementById("video-dialogue-vi").textContent = lesson.videoDialogueVi || "";
+}
+function playSituationVideo() { speakText(getLesson().videoDialogueEn || ""); }
+
+function setEnglishSubTab(sub) {
+  currentEnglishSub = sub;
+  document.getElementById("en-sub-lesson_vocab").className = sub === "lesson_vocab" ? "px-3.5 py-2 rounded-full text-xs font-bold pill-active" : "px-3.5 py-2 rounded-full text-xs font-bold pill-inactive";
+  document.getElementById("en-sub-patterns").className = sub === "patterns" ? "px-3.5 py-2 rounded-full text-xs font-bold pill-active" : "px-3.5 py-2 rounded-full text-xs font-bold pill-inactive";
+  renderEnglishSection(getLesson());
+}
+
+function renderEnglishSection(lesson) {
+  const area = document.getElementById("english-content-area");
+  if (currentEnglishSub === "patterns") {
+    area.innerHTML = `
+      <div class="space-y-2.5">
+        ${appState.sentencePatterns.map(p => `
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/50 flex items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-sm text-blue-950">${p.en}</p>
+              <p class="text-xs text-slate-600 mt-0.5">${p.vi}</p>
+            </div>
+            <button onclick="speakText(\`${p.en}\`)" class="bg-white border border-slate-300 text-blue-700 text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">&#128266; Listen</button>
+          </div>
+        `).join("")}
+      </div>
+    `;
+    return;
+  }
+  area.innerHTML = `
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-left border-collapse text-xs md:text-sm">
+        <thead class="navy-header text-white">
+          <tr>
+            <th class="px-3 py-2.5">English Term</th>
+            <th class="px-3 py-2.5">IPA</th>
+            <th class="px-3 py-2.5">POS</th>
+            <th class="px-3 py-2.5">Nghĩa tiếng Việt</th>
+            <th class="px-3 py-2.5">Example &amp; Audio</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 bg-white">
+          ${lesson.vocab.map(v => `
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-blue-950">${v.term}</td>
+              <td class="px-3 py-2.5 font-mono text-xs text-rose-700">${v.ipa}</td>
+              <td class="px-3 py-2.5 text-xs text-slate-500">${v.pos}</td>
+              <td class="px-3 py-2.5 font-medium">${v.meaning}</td>
+              <td class="px-3 py-2.5 text-xs text-slate-700">
+                <span>${v.example}</span>
+                <button onclick="speakText(\`${v.term}. ${v.example}\`)" class="ml-2 text-blue-700 font-bold">&#128266;</button>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function updateLab12() {
+  const a = parseFloat(document.getElementById("lab12-a")?.value);
+  const d = parseFloat(document.getElementById("lab12-d")?.value);
+  const unit = parseFloat(document.getElementById("lab12-round-pow")?.value || "100000");
+  const out = document.getElementById("lab12-output");
+  if (!out) return;
+  if (isNaN(a) || isNaN(d) || d <= 0 || a === 0) {
+    out.innerHTML = `<span class="text-rose-700 font-bold">Vui lòng nhập số gần đúng $a \ne 0$ và độ chính xác $d > 0$.</span>`;
+    renderMath();
+    return;
+  }
+  const low = a - d;
+  const high = a + d;
+  const relBound = (d / Math.abs(a)) * 100;
+  const rounded = unit >= 1 ? Math.round(a / unit) * unit : Math.round(a / unit) * unit;
+  const roundedFmt = unit >= 1 ? Number(rounded).toLocaleString("en-US") : Number(rounded.toFixed(4));
+  out.innerHTML = `
+    <p>• Khoảng chứa số đúng: $\\overline{a} \in [${low.toLocaleString("en-US")}; ${high.toLocaleString("en-US")}]$, viết gọn $\\overline{a} = ${a.toLocaleString("en-US")} \pm ${d.toLocaleString("en-US")}$.</p>
+    <p>• Đánh giá sai số tương đối: $\\delta_a \le \frac{d}{|a|} = \frac{${d}}{|${a}|} \approx <strong>${relBound.toFixed(4)}\\%</strong>$.</p>
+    <p>• Quy tròn theo đơn vị ${unit}: số quy tròn là <strong>${roundedFmt}</strong>.</p>
+  `;
+  renderMath();
+}
+
+function setLab13Preset(str) {
+  document.getElementById("lab13-data").value = str;
+  updateLab13();
+}
+
+function getMedianOfArray(arr) {
+  const n = arr.length;
+  if (!n) return NaN;
+  const mid = Math.floor(n / 2);
+  return n % 2 === 1 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
+}
+
+function updateLab13() {
+  const raw = document.getElementById("lab13-data")?.value || "";
+  const out = document.getElementById("lab13-output");
+  if (!out) return;
+  const nums = raw.split(",").map(s => parseFloat(s.trim())).filter(x => !isNaN(x));
+  if (!nums.length) {
+    out.innerHTML = `<span class="text-rose-700 font-bold">Hãy nhập ít nhất một số hợp lệ.</span>`;
+    return;
+  }
+  const n = nums.length;
+  const sum = nums.reduce((acc, v) => acc + v, 0);
+  const mean = sum / n;
+  const sorted = [...nums].sort((x, y) => x - y);
+  const q2 = getMedianOfArray(sorted);
+
+  let lower = [], upper = [];
+  if (n % 2 === 1) {
+    const mid = Math.floor(n / 2);
+    lower = sorted.slice(0, mid);
+    upper = sorted.slice(mid + 1);
+  } else {
+    const mid = n / 2;
+    lower = sorted.slice(0, mid);
+    upper = sorted.slice(mid);
+  }
+  const q1 = lower.length ? getMedianOfArray(lower) : q2;
+  const q3 = upper.length ? getMedianOfArray(upper) : q2;
+
+  const freq = {};
+  let maxF = 0;
+  nums.forEach(v => {
+    freq[v] = (freq[v] || 0) + 1;
+    if (freq[v] > maxF) maxF = freq[v];
+  });
+  const modes = Object.keys(freq).filter(k => freq[k] === maxF);
+  const modeStr = maxF === 1 && nums.length > 1 ? "Không có mốt (tần số đều bằng 1)" : modes.join("; ");
+
+  out.innerHTML = `
+    <p>• Mẫu đã sắp xếp không giảm ($n = ${n}$): <strong>${sorted.join(", ")}</strong></p>
+    <p>• Số trung bình: $\\overline{x} = \frac{${sum}}{${n}} \approx <strong>${Number(mean.toFixed(4))}</strong></p>
+    <p>• Tứ phân vị: $Q_1 = <strong>${Number(q1.toFixed(4))}</strong>$, $Q_2\text{ (trung vị }M_e\text{)} = <strong>${Number(q2.toFixed(4))}</strong>$, $Q_3 = <strong>${Number(q3.toFixed(4))}</strong>$</p>
+    <p>• Mốt ($M_o$): <strong>${modeStr}</strong></p>
+  `;
+  renderMath();
+}
+
+function renderAssignmentTab() {
+  const lesson = getLesson();
+  document.getElementById("assign-lesson-badge").textContent = `${lesson.titleVi} · ${lesson.titleEn}`;
+  document.getElementById("assign-result-banner").classList.add("hidden");
+  document.getElementById("assign-questions-area").innerHTML = lesson.questions.map((q, i) => `
+    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2">
+      <div class="font-bold text-sm text-slate-900">Câu ${i + 1}. ${q.vi} <span class="block text-xs text-blue-800 italic font-normal">${q.en}</span></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+        ${q.optionsVi.map((op, oIdx) => `
+          <label class="flex items-start gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2 cursor-pointer text-xs md:text-sm">
+            <input type="radio" name="as-q-${i}" value="${oIdx}" class="accent-blue-700 mt-1" />
+            <span><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${op} <em class="text-xs text-blue-700">(${q.optionsEn[oIdx] || ""})</em></span>
+          </label>
+        `).join("")}
+      </div>
+      <div id="as-exp-${i}" class="hidden text-xs bg-emerald-50 border border-emerald-200 text-emerald-950 p-2 rounded-lg"></div>
+    </div>
+  `).join("");
+  renderMath();
+}
+
+function submitAssignment() {
+  const name = document.getElementById("assign-stu-name").value.trim() || "Học sinh";
+  const cls = document.getElementById("assign-stu-class").value.trim() || "Lớp 10";
+  const qs = getLesson().questions;
+  let right = 0;
+  qs.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="as-q-${i}"]:checked`);
+    const exp = document.getElementById(`as-exp-${i}`);
+    exp.classList.remove("hidden");
+    const ok = sel && Number(sel.value) === q.answer;
+    if (ok) right++;
+    exp.innerHTML = `${ok ? "&#10004; Đúng" : "&#10008; Sai (Đáp án: " + String.fromCharCode(65 + q.answer) + ")"} — ${q.explanationVi}`;
+  });
+  const score = ((right / qs.length) * 10).toFixed(1);
+  const banner = document.getElementById("assign-result-banner");
+  banner.classList.remove("hidden");
+  banner.innerHTML = `Học sinh: <strong>${name}</strong> (${cls}) &middot; Đúng <strong>${right}/${qs.length}</strong> câu &middot; Điểm: <span class="text-lg text-emerald-700">${score}/10</span>`;
+  renderMath();
+}
+
+// Init
+renderSidebar();
+renderCurrentLesson();
+</script>
+</body>
+</html>
